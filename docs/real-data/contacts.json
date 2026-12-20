@@ -1,0 +1,6 @@
+[
+  {"name":"张敏","title":"招聘负责人","email":"min.zhang@sensetime.com","company":"商汤科技","category":"recruiter","tags":"大模型,CV","notes":"商汤科技招聘负责人，负责大模型应用团队招聘。"},
+  {"name":"李航","title":"CTO","email":"hang.li@zhipuai.cn","company":"智谱AI","category":"hiring_manager","tags":"大模型,技术负责人","notes":"智谱AI 技术负责人，关注 Agent 与工具调用方向。"},
+  {"name":"王雪","title":"高级工程师","email":"xue.wang@moonshot.cn","company":"月之暗面","category":"general","tags":"Kimi,Agent","notes":"Kimi 团队工程师，分享过 Agent 执行链路相关文章。"},
+  {"name":"陈立","title":"创始人 & CEO","email":"li.chen@stepfun.com","company":"阶跃星辰","category":"referral","tags":"创业公司,内推","notes":"阶跃星辰创始人，可通过校友内推。"}
+]

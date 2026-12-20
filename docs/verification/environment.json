@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-20 16:47:44",
+  "os": "Windows-11-10.0.26300-SP0",
+  "java": "java version \"24\" 2025-03-18 (JDK 24; Maven compile target 17)",
+  "maven": "Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)",
+  "mvn_java": "Java version: 24, vendor: Oracle Corporation, runtime: D:\\Programming_Software\\JDK24",
+  "node": "v24.13.0",
+  "npm": "11.6.2",
+  "mysql": "9.0.1 (MySQL Community Server, project-dedicated instance on 127.0.0.1:3307)",
+  "python": "3.12.10 (only for report/SQL tooling, not required at runtime)",
+  "spring_boot": "3.2.5",
+  "databases": [
+    "outreach_os (default app DB)",
+    "outreach_os_demo (demo-data screenshots)",
+    "outreach_os_real (real-business screenshots)",
+    "outreach_os_junit (JUnit tests)"
+  ]
+}

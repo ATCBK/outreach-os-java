@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-20",
+  "procedure": "DROP DATABASE IF EXISTS outreach_os_sqltest; CREATE DATABASE outreach_os_sqltest DEFAULT CHARSET utf8mb4; mysql outreach_os_sqltest < 01_schema.sql; mysql outreach_os_sqltest < 02_init_data.sql; start backend against outreach_os_sqltest; GET /health, /api/bootstrap, /api/templates, /api/widgets, /api/automation-rules, /api/companies, /api/profile, /api/settings/email",
+  "import_01_schema": {"exit_code": 0},
+  "import_02_init_data": {"exit_code": 0},
+  "row_counts_after_import": {"profile": 1, "widgets": 9, "email_templates": 7, "automation_rules": 4, "app_settings": 3, "companies": 228},
+  "row_hashes_match_seeded_demo_db": {"email_templates": true, "widgets": true, "automation_rules": true, "profile": true, "companies": true},
+  "backend_boot": {"health": {"status": "healthy", "database": "connected"}, "started_seconds": 8.382},
+  "startup_seed_log": "Seed complete: {profile=0, profile_fields=2, templates=0, widgets=0, app_settings=0, companies=0, follow_up_templates=0, automation_rules=0}",
+  "api_token": "placeholder __GENERATE_ON_FIRST_START__ replaced on first start (43 chars returned by /api/bootstrap)",
+  "templates_list_default": "6 initial templates (A-F) returned when template_type omitted",
+  "notes": "The temporary backend was stopped and outreach_os_sqltest dropped after verification."
+}

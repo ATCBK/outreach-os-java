@@ -18,7 +18,9 @@ import {
 
 const BASE = process.env.BASE_URL || "http://127.0.0.1:3000";
 const API = process.env.API_URL || "http://127.0.0.1:8001";
-const SHOTS = path.resolve(process.cwd(), "../docs/screenshots");
+const SHOTS = process.env.SHOTS_DIR
+  ? path.resolve(process.env.SHOTS_DIR)
+  : path.resolve(process.cwd(), "../docs/screenshots");
 
 const results = [];
 const consoleIssues = [];

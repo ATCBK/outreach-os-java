@@ -1,0 +1,130 @@
+{
+  "snapshot_stats": {
+    "resumes": 1,
+    "contacts": 6,
+    "emails_total": 6,
+    "drafts": 1,
+    "sent": 3,
+    "replied": 2,
+    "reply_rate": 67,
+    "followups_due": 1,
+    "companies": 4,
+    "templates": 6
+  },
+  "records": [
+    {
+      "id": 6,
+      "contact": "智谱AI 招聘团队",
+      "company": "智谱AI",
+      "template_strategy": "A",
+      "status": "generated",
+      "follow_up_due": false,
+      "delivery_view": "unchecked",
+      "reply_view": "none",
+      "subject": "AI Agent 研发实习咨询｜2028届｜智谱AI",
+      "sent_at": null
+    },
+    {
+      "id": 5,
+      "contact": "商汤科技 招聘团队",
+      "company": "商汤科技",
+      "template_strategy": "B",
+      "status": "generated",
+      "follow_up_due": false,
+      "delivery_view": "unchecked",
+      "reply_view": "none",
+      "subject": "关于 AI Agent 研发方向，想向您请教｜商汤科技",
+      "sent_at": null
+    },
+    {
+      "id": 4,
+      "contact": "陈立",
+      "company": "阶跃星辰",
+      "template_strategy": "B",
+      "status": "interview",
+      "follow_up_due": false,
+      "delivery_view": "delivered",
+      "reply_view": "interview",
+      "subject": "AI Agent 研发实习咨询｜曾有智能体与企业级 Agent 开发经历",
+      "sent_at": "2026-12-20T16:04:10"
+    },
+    {
+      "id": 3,
+      "contact": "王雪",
+      "company": "月之暗面",
+      "template_strategy": "C",
+      "status": "replied",
+      "follow_up_due": false,
+      "delivery_view": "delivered",
+      "reply_view": "replied",
+      "subject": "关于长上下文 Agent 的超时与幂等控制，想向您请教",
+      "sent_at": "2026-12-20T16:04:10"
+    },
+    {
+      "id": 2,
+      "contact": "李航",
+      "company": "智谱AI",
+      "template_strategy": "B",
+      "status": "draft",
+      "follow_up_due": false,
+      "delivery_view": "unchecked",
+      "reply_view": "none",
+      "subject": "关于 AI Agent / 大模型应用研发方向，恳请您的建议",
+      "sent_at": null
+    },
+    {
+      "id": 1,
+      "contact": "张敏",
+      "company": "商汤科技",
+      "template_strategy": "A",
+      "status": "sent",
+      "follow_up_due": true,
+      "delivery_view": "delivered",
+      "reply_view": "none",
+      "subject": "2028届 AI Agent 研发实习申请｜滕昌保",
+      "sent_at": "2026-11-12T10:12:00"
+    }
+  ],
+  "resume": {
+    "id": 1,
+    "filename": "滕昌保-简历.pdf",
+    "full_name": null,
+    "email": "3211840032@qq.com",
+    "created_at": "2026-12-20T16:03:40"
+  },
+  "analysis": [
+    {
+      "id": 118,
+      "name": "商汤科技",
+      "city": "上海/北京",
+      "match_level": "高",
+      "ai_used": true
+    },
+    {
+      "id": 159,
+      "name": "智谱AI",
+      "city": "北京",
+      "match_level": "高",
+      "ai_used": true
+    },
+    {
+      "id": 162,
+      "name": "月之暗面(Moonshot/Kimi)",
+      "city": "北京",
+      "match_level": "高",
+      "ai_used": true
+    },
+    {
+      "id": 221,
+      "name": "阶跃星辰",
+      "city": "上海",
+      "match_level": "高",
+      "ai_used": true
+    }
+  ],
+  "company_stats": {
+    "total": 228,
+    "with_email": 91,
+    "uncategorized": 224
+  }
+}

@@ -1,0 +1,40 @@
+# JUnit integration-test profile: dedicated MySQL database on the local 3307
+# instance, no background worker, no real SMTP / AI credentials.
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/outreach_os_junit?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: outreach
+    password: outreach_dev_2026
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 6
+      minimum-idle: 1
+
+outreach:
+  enable-worker: false
+  secret-key: test-secret-key
+  upload-dir: ./target/test-uploads
+  candidate-email: ""
+  candidate-phone: ""
+  smtp:
+    sender: ""
+    password: ""
+    host: ""
+    port: 0
+    security: ssl
+    from-name: ""
+  ai:
+    api-key: ""
+    base-url: ""
+    model: ""
+    openai-api-key: ""
+    anthropic-api-key: ""
+    default-provider: openai
+    openai-model: ""
+    anthropic-model: ""
+    timeout: 5
+
+logging:
+  level:
+    root: WARN
+    com.outreach: INFO

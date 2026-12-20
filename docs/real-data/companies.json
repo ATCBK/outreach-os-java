@@ -1,0 +1,8 @@
+[
+  {"name":"商汤科技","website":"sensetime.com","email":"business@sensetime.com","city":"上海","description":"计算机视觉与大模型","priority":1,"source":"manual"},
+  {"name":"智谱AI","website":"zhipuai.cn","email":"info@zhipuai.ai","city":"北京","description":"大模型基础研究","priority":1,"source":"manual"},
+  {"name":"月之暗面(Moonshot/Kimi)","website":"moonshot.cn","email":"support@moonshot.ai","city":"北京","description":"Kimi大模型","priority":1,"source":"manual"},
+  {"name":"阶跃星辰","website":"stepfun.com","email":"platform@stepfun.com","city":"上海","description":"大模型","priority":2,"source":"manual"},
+  {"name":"面壁智能","website":"modelbest.cn","email":"xcjthu@gmail.com","city":"北京","description":"边缘AI MiniCPM","priority":2,"source":"manual"},
+  {"name":"南京硅基智能","website":"guiji.ai","email":"guijixs@guiji.ai","city":"南京","description":"数字人AI","priority":2,"source":"manual"}
+]
