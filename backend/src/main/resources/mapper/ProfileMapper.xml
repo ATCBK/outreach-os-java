@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.outreach.mapper.ProfileMapper">
+  <resultMap id="BaseMap" type="com.outreach.entity.Profile">
+    <id property="id" column="id"/>
+    <result property="fullName" column="full_name"/>
+    <result property="headline" column="headline"/>
+    <result property="email" column="email"/>
+    <result property="phone" column="phone"/>
+    <result property="school" column="school"/>
+    <result property="major" column="major"/>
+    <result property="graduationYear" column="graduation_year"/>
+    <result property="githubUrl" column="github_url"/>
+    <result property="portfolioUrl" column="portfolio_url"/>
+    <result property="signature" column="signature"/>
+    <result property="createdAt" column="created_at"/>
+    <result property="updatedAt" column="updated_at"/>
+  </resultMap>
+
+  <select id="selectById" resultMap="BaseMap">
+    SELECT * FROM profile WHERE id = #{id}
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO profile (full_name, headline, email, phone, school, major, graduation_year,
+                         github_url, portfolio_url, signature, created_at, updated_at)
+    VALUES (#{fullName}, #{headline}, #{email}, #{phone}, #{school}, #{major}, #{graduationYear},
+            #{githubUrl}, #{portfolioUrl}, #{signature}, #{createdAt}, #{updatedAt})
+  </insert>
+
+  <update id="updateSelective">
+    UPDATE profile
+    <set>
+      <if test="fields.full_name != null">full_name = #{fields.full_name},</if>
+      <if test="fields.headline != null">headline = #{fields.headline},</if>
+      <if test="fields.email != null">email = #{fields.email},</if>
+      <if test="fields.phone != null">phone = #{fields.phone},</if>
+      <if test="fields.school != null">school = #{fields.school},</if>
+      <if test="fields.major != null">major = #{fields.major},</if>
+      <if test="fields.graduation_year != null">graduation_year = #{fields.graduation_year},</if>
+      <if test="fields.github_url != null">github_url = #{fields.github_url},</if>
+      <if test="fields.portfolio_url != null">portfolio_url = #{fields.portfolio_url},</if>
+      <if test="fields.signature != null">signature = #{fields.signature},</if>
+      updated_at = #{fields.updated_at}
+    </set>
+    WHERE id = #{id}
+  </update>
+</mapper>

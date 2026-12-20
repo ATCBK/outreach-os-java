@@ -1,0 +1,29 @@
+# backend
+backend/target/
+backend/data/
+backend/.env
+*.log
+
+# frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+frontend/tsconfig.tsbuildinfo
+
+# mysql local instance
+mysql_data/
+.mysql-run/
+
+# python
+__pycache__/
+*.pyc
+
+# docs
+docs/_report_draft.docx
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

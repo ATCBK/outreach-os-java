@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.outreach.mapper.CampaignMapper">
+  <resultMap id="BaseMap" type="com.outreach.entity.Campaign">
+    <id property="id" column="id"/>
+    <result property="name" column="name"/>
+    <result property="status" column="status"/>
+    <result property="templateIds" column="template_ids"/>
+    <result property="companyIds" column="company_ids"/>
+    <result property="abMode" column="ab_mode"/>
+    <result property="dailyLimit" column="daily_limit"/>
+    <result property="intervalSeconds" column="interval_seconds"/>
+    <result property="dryRun" column="dry_run"/>
+    <result property="resumeId" column="resume_id"/>
+    <result property="lastError" column="last_error"/>
+    <result property="createdAt" column="created_at"/>
+    <result property="startedAt" column="started_at"/>
+    <result property="finishedAt" column="finished_at"/>
+    <result property="sendWindowStart" column="send_window_start"/>
+    <result property="sendWindowEnd" column="send_window_end"/>
+    <result property="scheduledStartAt" column="scheduled_start_at"/>
+    <result property="weekdaysOnly" column="weekdays_only"/>
+  </resultMap>
+
+  <select id="listAll" resultMap="BaseMap">
+    SELECT * FROM campaigns ORDER BY id DESC
+  </select>
+
+  <select id="selectById" resultMap="BaseMap">
+    SELECT * FROM campaigns WHERE id = #{id}
+  </select>
+
+  <select id="listByStatus" resultMap="BaseMap">
+    SELECT * FROM campaigns WHERE status = #{status} ORDER BY id ASC
+  </select>
+
+  <select id="listAllIds" resultType="java.lang.Integer">
+    SELECT id FROM campaigns ORDER BY id ASC
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO campaigns (name, status, template_ids, company_ids, ab_mode, daily_limit, interval_seconds,
+                           dry_run, resume_id, last_error, created_at, started_at, finished_at,
+                           send_window_start, send_window_end, scheduled_start_at, weekdays_only)
+    VALUES (#{name}, #{status}, #{templateIds}, #{companyIds}, #{abMode}, #{dailyLimit}, #{intervalSeconds},
+            #{dryRun}, #{resumeId}, #{lastError}, #{createdAt}, #{startedAt}, #{finishedAt},
+            #{sendWindowStart}, #{sendWindowEnd}, #{scheduledStartAt}, #{weekdaysOnly})
+  </insert>
+
+  <update id="updateSelective">
+    UPDATE campaigns
+    <set>
+      <if test="fields.name != null">name = #{fields.name},</if>
+      <if test="fields.status != null">status = #{fields.status},</if>
+      <if test="fields.template_ids != null">template_ids = #{fields.template_ids},</if>
+      <if test="fields.company_ids != null">company_ids = #{fields.company_ids},</if>
+      <if test="fields.ab_mode != null">ab_mode = #{fields.ab_mode},</if>
+      <if test="fields.daily_limit != null">daily_limit = #{fields.daily_limit},</if>
+      <if test="fields.interval_seconds != null">interval_seconds = #{fields.interval_seconds},</if>
+      <if test="fields.dry_run != null">dry_run = #{fields.dry_run},</if>
+      <if test="fields.resume_id != null">resume_id = #{fields.resume_id},</if>
+      <if test="fields.last_error != null">last_error = #{fields.last_error},</if>
+      <if test="fields.started_at != null">started_at = #{fields.started_at},</if>
+      <if test="fields.finished_at != null">finished_at = #{fields.finished_at},</if>
+      <if test="fields.send_window_start != null">send_window_start = #{fields.send_window_start},</if>
+      <if test="fields.send_window_end != null">send_window_end = #{fields.send_window_end},</if>
+      <if test="fields.scheduled_start_at != null">scheduled_start_at = #{fields.scheduled_start_at},</if>
+      <if test="fields.weekdays_only != null">weekdays_only = #{fields.weekdays_only},</if>
+    </set>
+    WHERE id = #{id}
+  </update>
+
+  <delete id="deleteById">
+    DELETE FROM campaigns WHERE id = #{id}
+  </delete>
+
+  <update id="clearResume">
+    UPDATE campaigns SET resume_id = NULL WHERE resume_id = #{resumeId}
+  </update>
+
+  <select id="countCampaign" resultType="long">SELECT COUNT(*) FROM campaigns</select>
+</mapper>

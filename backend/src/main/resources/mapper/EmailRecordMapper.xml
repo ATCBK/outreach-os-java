@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.outreach.mapper.EmailRecordMapper">
+  <resultMap id="BaseMap" type="com.outreach.entity.EmailRecord">
+    <id property="id" column="id"/>
+    <result property="contactId" column="contact_id"/>
+    <result property="templateId" column="template_id"/>
+    <result property="resumeId" column="resume_id"/>
+    <result property="campaignId" column="campaign_id"/>
+    <result property="subject" column="subject"/>
+    <result property="body" column="body"/>
+    <result property="status" column="status"/>
+    <result property="aiEnhanced" column="ai_enhanced"/>
+    <result property="aiProvider" column="ai_provider"/>
+    <result property="aiModel" column="ai_model"/>
+    <result property="sentAt" column="sent_at"/>
+    <result property="replyReceivedAt" column="reply_received_at"/>
+    <result property="followedUpAt" column="followed_up_at"/>
+    <result property="sendError" column="send_error"/>
+    <result property="notes" column="notes"/>
+    <result property="feedbackScore" column="feedback_score"/>
+    <result property="createdAt" column="created_at"/>
+    <result property="updatedAt" column="updated_at"/>
+    <result property="deliveryCheckedAt" column="delivery_checked_at"/>
+    <result property="replyCheckedAt" column="reply_checked_at"/>
+    <result property="isFollowUp" column="is_follow_up"/>
+    <result property="parentRecordId" column="parent_record_id"/>
+    <result property="source" column="source"/>
+    <result property="isDemo" column="is_demo"/>
+  </resultMap>
+
+  <sql id="viewFilters">
+    <if test="delivery == 'delivered'">
+      AND status IN ('sent','delivered','replied','interview','rejected')
+    </if>
+    <if test="delivery == 'undelivered'">
+      AND status IN ('undelivered','bounced','failed')
+    </if>
+    <if test="delivery == 'unchecked'">
+      AND delivery_checked_at IS NULL AND status = 'sent'
+    </if>
+    <if test="delivery == 'pending'">
+      AND status IN ('queued','sending')
+    </if>
+    <if test="reply == 'replied'">AND status = 'replied'</if>
+    <if test="reply == 'interview'">AND status = 'interview'</if>
+    <if test="reply == 'rejected'">AND status = 'rejected'</if>
+    <if test="reply == 'none'">AND status IN ('sent','delivered','undelivered','bounced','failed')</if>
+  </sql>
+
+  <sql id="filters">
+    <where>
+      <if test="status != null and status != ''">AND status = #{status}</if>
+      <if test="contactId != null">AND contact_id = #{contactId}</if>
+      <if test="campaignId != null">AND campaign_id = #{campaignId}</if>
+      <if test="!includeDemo">AND is_demo = 0</if>
+      <if test="isFollowUp != null">AND is_follow_up = #{isFollowUp}</if>
+      <if test="q != null and q != ''">
+        AND (LOWER(subject) LIKE CONCAT('%', #{q}, '%') OR LOWER(body) LIKE CONCAT('%', #{q}, '%')
+        <if test="contactIds != null and contactIds.size() > 0">
+          OR contact_id IN
+          <foreach collection="contactIds" item="cid" open="(" separator="," close=")">#{cid}</foreach>
+        </if>
+        )
+      </if>
+      <include refid="viewFilters"/>
+    </where>
+  </sql>
+
+  <select id="countFiltered" resultType="long">
+    SELECT COUNT(*) FROM email_records <include refid="filters"/>
+  </select>
+
+  <select id="listFiltered" resultMap="BaseMap">
+    SELECT * FROM email_records <include refid="filters"/>
+    ORDER BY created_at DESC, id DESC
+    LIMIT #{limit} OFFSET #{offset}
+  </select>
+
+  <select id="selectById" resultMap="BaseMap">
+    SELECT * FROM email_records WHERE id = #{id}
+  </select>
+
+  <select id="listByIds" resultMap="BaseMap">
+    SELECT * FROM email_records WHERE id IN
+    <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+  </select>
+
+  <select id="listAll" resultMap="BaseMap">
+    SELECT * FROM email_records ORDER BY id ASC
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO email_records (contact_id, template_id, resume_id, campaign_id, subject, body, status,
+                               ai_enhanced, ai_provider, ai_model, sent_at, reply_received_at, followed_up_at,
+                               send_error, notes, feedback_score, created_at, updated_at, delivery_checked_at,
+                               reply_checked_at, is_follow_up, parent_record_id, source, is_demo)
+    VALUES (#{contactId}, #{templateId}, #{resumeId}, #{campaignId}, #{subject}, #{body}, #{status},
+            #{aiEnhanced}, #{aiProvider}, #{aiModel}, #{sentAt}, #{replyReceivedAt}, #{followedUpAt},
+            #{sendError}, #{notes}, #{feedbackScore}, #{createdAt}, #{updatedAt}, #{deliveryCheckedAt},
+            #{replyCheckedAt}, #{isFollowUp}, #{parentRecordId}, #{source}, #{isDemo})
+  </insert>
+
+  <update id="updateSelective">
+    UPDATE email_records
+    <set>
+      <if test="fields.status != null">status = #{fields.status},</if>
+      <if test="fields.subject != null">subject = #{fields.subject},</if>
+      <if test="fields.body != null">body = #{fields.body},</if>
+      <if test="fields.notes != null">notes = #{fields.notes},</if>
+      <if test="fields.feedback_score != null">feedback_score = #{fields.feedback_score},</if>
+      <if test="fields.sent_at != null">sent_at = #{fields.sent_at},</if>
+      <if test="fields.reply_received_at != null">reply_received_at = #{fields.reply_received_at},</if>
+      <if test="fields.followed_up_at != null">followed_up_at = #{fields.followed_up_at},</if>
+      <if test="fields.delivery_checked_at != null">delivery_checked_at = #{fields.delivery_checked_at},</if>
+      <if test="fields.reply_checked_at != null">reply_checked_at = #{fields.reply_checked_at},</if>
+      <if test="fields.send_error != null">send_error = #{fields.send_error},</if>
+      <if test="fields.ai_enhanced != null">ai_enhanced = #{fields.ai_enhanced},</if>
+      <if test="fields.ai_provider != null">ai_provider = #{fields.ai_provider},</if>
+      <if test="fields.ai_model != null">ai_model = #{fields.ai_model},</if>
+      <if test="fields.source != null">source = #{fields.source},</if>
+      <if test="fields.resume_id != null">resume_id = #{fields.resume_id},</if>
+      <if test="fields.template_id != null">template_id = #{fields.template_id},</if>
+      <if test="fields.campaign_id != null">campaign_id = #{fields.campaign_id},</if>
+      updated_at = #{fields.updated_at}
+    </set>
+    WHERE id = #{id}
+  </update>
+
+  <delete id="deleteById">
+    DELETE FROM email_records WHERE id = #{id}
+  </delete>
+
+  <delete id="deleteByContactId">
+    DELETE FROM email_records WHERE contact_id = #{contactId}
+  </delete>
+
+  <update id="clearTemplate">
+    UPDATE email_records SET template_id = NULL WHERE template_id = #{templateId}
+  </update>
+
+  <update id="clearCampaign">
+    UPDATE email_records SET campaign_id = NULL WHERE campaign_id = #{campaignId}
+  </update>
+
+  <update id="clearResume">
+    UPDATE email_records SET resume_id = NULL WHERE resume_id = #{resumeId}
+  </update>
+
+  <select id="listRecent" resultMap="BaseMap">
+    SELECT * FROM email_records
+    <where><if test="isDemo != null">is_demo = #{isDemo}</if></where>
+    ORDER BY created_at DESC, id DESC LIMIT #{limit}
+  </select>
+
+  <select id="listRecentCreated" resultMap="BaseMap">
+    SELECT * FROM email_records ORDER BY created_at DESC, id DESC LIMIT #{limit}
+  </select>
+
+  <select id="listFollowUpDue" resultMap="BaseMap">
+    SELECT * FROM email_records
+    WHERE is_follow_up = 0
+      AND status IN <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach>
+      AND sent_at IS NOT NULL AND sent_at &lt;= #{cutoff} AND followed_up_at IS NULL
+      <if test="isDemo != null">AND is_demo = #{isDemo}</if>
+    ORDER BY sent_at ASC LIMIT #{limit}
+  </select>
+
+  <select id="listCampaignRecords" resultMap="BaseMap">
+    SELECT * FROM email_records WHERE campaign_id = #{campaignId} ORDER BY id ASC
+  </select>
+
+  <select id="countNonDemo" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE is_demo = 0
+  </select>
+  <select id="countAllRows" resultType="long">SELECT COUNT(*) FROM email_records</select>
+
+  <select id="countByStatus" resultType="java.util.LinkedHashMap">
+    SELECT status AS status, COUNT(*) AS count FROM email_records WHERE is_demo = 0 GROUP BY status
+  </select>
+
+  <select id="countAiEnhanced" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE is_demo = 0 AND ai_enhanced = 1
+  </select>
+  <select id="countPositiveFeedback" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE is_demo = 0 AND feedback_score >= 4 AND sent_at IS NOT NULL
+  </select>
+  <select id="countSentEver" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE is_demo = 0 AND sent_at IS NOT NULL
+  </select>
+  <select id="countRepliedEver" resultType="long">
+    SELECT COUNT(*) FROM email_records
+    WHERE is_demo = 0 AND status IN ('replied','interview','rejected') AND sent_at IS NOT NULL
+  </select>
+  <select id="countDraft" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE is_demo = 0 AND status = 'draft'
+  </select>
+  <select id="countInStatusesAndSent" resultType="long">
+    SELECT COUNT(*) FROM email_records
+    WHERE is_demo = 0 AND status IN
+    <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach>
+    <if test="sentNotNull">AND sent_at IS NOT NULL</if>
+  </select>
+  <select id="countFollowUpsDue" resultType="long">
+    SELECT COUNT(*) FROM email_records
+    WHERE is_follow_up = 0 AND status IN
+    <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach>
+    AND sent_at IS NOT NULL AND sent_at &lt;= #{cutoff} AND followed_up_at IS NULL
+    <if test="isDemo != null">AND is_demo = #{isDemo}</if>
+  </select>
+  <select id="countCampaignSentToday" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE campaign_id = #{campaignId} AND sent_at IS NOT NULL AND sent_at >= #{dayStart}
+  </select>
+  <select id="countGlobalSentToday" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE sent_at IS NOT NULL AND sent_at >= #{dayStart}
+  </select>
+  <select id="countCreatedByDay" resultType="java.util.LinkedHashMap">
+    SELECT DATE(created_at) AS d, COUNT(*) AS count FROM email_records
+    WHERE created_at >= #{start} AND created_at &lt; #{end} GROUP BY DATE(created_at)
+  </select>
+  <select id="countSentByDay" resultType="java.util.LinkedHashMap">
+    SELECT DATE(sent_at) AS d, COUNT(*) AS count FROM email_records
+    WHERE sent_at >= #{start} AND sent_at &lt; #{end} GROUP BY DATE(sent_at)
+  </select>
+
+  <select id="countChainFollowUps" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE parent_record_id = #{parentId} AND is_follow_up = 1
+  </select>
+  <select id="countOtherActiveOutreach" resultType="long">
+    SELECT COUNT(*) FROM email_records
+    WHERE contact_id = #{contactId} AND id != #{excludeId} AND status IN
+    <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach>
+  </select>
+  <select id="countOtherReplied" resultType="long">
+    SELECT COUNT(*) FROM email_records
+    WHERE contact_id = #{contactId} AND id != #{excludeId} AND status IN
+    <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach>
+  </select>
+  <select id="countChainLive" resultType="long">
+    SELECT COUNT(*) FROM email_records
+    WHERE id != #{recordId} AND status IN
+    <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach>
+    AND (parent_record_id = #{recordId}
+    <if test="parentId != null">OR id = #{parentId}</if>)
+  </select>
+  <select id="selectFirstQueuedByCampaign" resultType="java.lang.Integer">
+    SELECT id FROM email_records WHERE campaign_id = #{campaignId} AND status = 'queued'
+    ORDER BY id ASC LIMIT 1
+  </select>
+  <select id="countCampaignByStatuses" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE campaign_id = #{campaignId} AND status IN
+    <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach>
+  </select>
+  <select id="listNoReplyCandidates" resultMap="BaseMap">
+    SELECT * FROM email_records
+    WHERE is_follow_up = 0 AND is_demo = 0 AND followed_up_at IS NULL
+      AND status IN <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach>
+      AND sent_at IS NOT NULL
+    <choose>
+      <when test="campaignId == null">AND campaign_id IS NULL</when>
+      <otherwise>AND campaign_id = #{campaignId}</otherwise>
+    </choose>
+    ORDER BY sent_at ASC LIMIT #{limit}
+  </select>
+  <select id="countByCampaignStatus" resultType="java.util.LinkedHashMap">
+    SELECT status AS status, COUNT(*) AS count FROM email_records WHERE campaign_id = #{campaignId} GROUP BY status
+  </select>
+  <select id="countByCampaignAndTemplate" resultType="java.util.LinkedHashMap">
+    SELECT template_id AS template_id,
+           SUM(CASE WHEN status IN <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach> THEN 1 ELSE 0 END) AS sent,
+           SUM(CASE WHEN status IN <foreach collection="repliedStatuses" item="s" open="(" separator="," close=")">#{s}</foreach> THEN 1 ELSE 0 END) AS replied,
+           SUM(CASE WHEN status = 'interview' THEN 1 ELSE 0 END) AS interview,
+           SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) AS rejected
+    FROM email_records WHERE campaign_id = #{campaignId} GROUP BY template_id
+  </select>
+  <select id="countByTemplateAndStatuses" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE template_id = #{templateId} AND status IN
+    <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach>
+  </select>
+  <select id="countRepliedByTemplate" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE template_id = #{templateId} AND status IN
+    <foreach collection="repliedStatuses" item="s" open="(" separator="," close=")">#{s}</foreach>
+    AND status IN <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach>
+  </select>
+  <select id="countStuckSending" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE status = #{status}
+  </select>
+  <select id="listStuckSending" resultMap="BaseMap">
+    SELECT r.* FROM email_records r JOIN campaigns c ON r.campaign_id = c.id
+    WHERE r.status = 'sending'
+  </select>
+  <select id="countByCampaign" resultType="long">
+    SELECT COUNT(*) FROM email_records WHERE campaign_id = #{campaignId}
+    <if test="status != null and status != ''">AND status = #{status}</if>
+  </select>
+  <select id="listByCampaignPaged" resultMap="BaseMap">
+    SELECT * FROM email_records WHERE campaign_id = #{campaignId}
+    <if test="status != null and status != ''">AND status = #{status}</if>
+    ORDER BY id ASC LIMIT #{limit} OFFSET #{offset}
+  </select>
+  <select id="listByCampaignAndStatus" resultMap="BaseMap">
+    SELECT * FROM email_records WHERE campaign_id = #{campaignId} AND status = #{status} ORDER BY id ASC
+  </select>
+</mapper>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.outreach.mapper.EmailTemplateMapper">
+  <resultMap id="BaseMap" type="com.outreach.entity.EmailTemplate">
+    <id property="id" column="id"/>
+    <result property="name" column="name"/>
+    <result property="description" column="description"/>
+    <result property="strategyType" column="strategy_type"/>
+    <result property="subjectTemplate" column="subject_template"/>
+    <result property="bodyTemplate" column="body_template"/>
+    <result property="variables" column="variables"/>
+    <result property="usageCount" column="usage_count"/>
+    <result property="successRate" column="success_rate"/>
+    <result property="isActive" column="is_active"/>
+    <result property="templateType" column="template_type"/>
+    <result property="createdAt" column="created_at"/>
+    <result property="updatedAt" column="updated_at"/>
+  </resultMap>
+
+  <select id="listFiltered" resultMap="BaseMap">
+    SELECT * FROM email_templates
+    <where>
+      <if test="strategyType != null and strategyType != ''">AND strategy_type = #{strategyType}</if>
+      <if test="templateType != null and templateType != '' and templateType != 'all'">AND template_type = #{templateType}</if>
+      <if test="isActive != null and isActive">AND is_active = 1</if>
+      <if test="isActive != null and !isActive">AND is_active = 0</if>
+    </where>
+    ORDER BY usage_count DESC, id ASC
+  </select>
+
+  <select id="listAll" resultMap="BaseMap">
+    SELECT * FROM email_templates ORDER BY id ASC
+  </select>
+
+  <select id="selectById" resultMap="BaseMap">
+    SELECT * FROM email_templates WHERE id = #{id}
+  </select>
+
+  <select id="selectByName" resultMap="BaseMap">
+    SELECT * FROM email_templates WHERE name = #{name} LIMIT 1
+  </select>
+
+  <select id="selectByStrategyActive" resultMap="BaseMap">
+    SELECT * FROM email_templates WHERE strategy_type = #{strategy} AND is_active = 1
+    ORDER BY success_rate DESC, id ASC LIMIT 1
+  </select>
+
+  <select id="selectFollowUpTemplate" resultMap="BaseMap">
+    SELECT * FROM email_templates
+    WHERE template_type = 'follow_up'
+    <if test="templateId != null">AND id = #{templateId}</if>
+    <if test="templateId == null">AND is_active = 1</if>
+    ORDER BY id ASC LIMIT 1
+  </select>
+
+  <select id="listByType" resultMap="BaseMap">
+    SELECT * FROM email_templates WHERE template_type = #{templateType} ORDER BY id ASC
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO email_templates (name, description, strategy_type, template_type, subject_template, body_template,
+                                 variables, usage_count, success_rate, is_active, created_at, updated_at)
+    VALUES (#{name}, #{description}, #{strategyType}, #{templateType}, #{subjectTemplate}, #{bodyTemplate},
+            #{variables}, #{usageCount}, #{successRate}, #{isActive}, #{createdAt}, #{updatedAt})
+  </insert>
+
+  <update id="updateSelective">
+    UPDATE email_templates
+    <set>
+      <if test="fields.name != null">name = #{fields.name},</if>
+      <if test="fields.description != null">description = #{fields.description},</if>
+      <if test="fields.strategy_type != null">strategy_type = #{fields.strategy_type},</if>
+      <if test="fields.template_type != null">template_type = #{fields.template_type},</if>
+      <if test="fields.subject_template != null">subject_template = #{fields.subject_template},</if>
+      <if test="fields.body_template != null">body_template = #{fields.body_template},</if>
+      <if test="fields.variables != null">variables = #{fields.variables},</if>
+      <if test="fields.is_active != null">is_active = #{fields.is_active},</if>
+      updated_at = #{fields.updated_at}
+    </set>
+    WHERE id = #{id}
+  </update>
+
+  <delete id="deleteById">
+    DELETE FROM email_templates WHERE id = #{id}
+  </delete>
+
+  <update id="incrementUsage">
+    UPDATE email_templates SET usage_count = COALESCE(usage_count, 0) + 1, updated_at = NOW() WHERE id = #{id}
+  </update>
+
+  <select id="countAll" resultType="int">SELECT COUNT(*) FROM email_templates</select>
+  <select id="countInitial" resultType="int">
+    SELECT COUNT(*) FROM email_templates WHERE template_type != 'follow_up'
+  </select>
+  <select id="countByStrategy" resultType="java.util.LinkedHashMap">
+    SELECT t.strategy_type AS strategy, COUNT(r.id) AS count
+    FROM email_templates t JOIN email_records r ON r.template_id = t.id
+    GROUP BY t.strategy_type
+  </select>
+</mapper>

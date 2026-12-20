@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.outreach.mapper.WidgetMapper">
+  <resultMap id="BaseMap" type="com.outreach.entity.Widget">
+    <id property="id" column="id"/>
+    <result property="widgetType" column="widget_type"/>
+    <result property="title" column="title"/>
+    <result property="subtitle" column="subtitle"/>
+    <result property="config" column="config"/>
+    <result property="position" column="position"/>
+    <result property="span" column="span"/>
+    <result property="visible" column="visible"/>
+    <result property="createdAt" column="created_at"/>
+    <result property="updatedAt" column="updated_at"/>
+  </resultMap>
+
+  <select id="listOrdered" resultMap="BaseMap">
+    SELECT * FROM widgets ORDER BY position ASC, id ASC
+  </select>
+
+  <select id="selectById" resultMap="BaseMap">
+    SELECT * FROM widgets WHERE id = #{id}
+  </select>
+
+  <select id="maxPosition" resultType="java.lang.Integer">
+    SELECT MAX(position) FROM widgets
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO widgets (widget_type, title, subtitle, config, position, span, visible, created_at, updated_at)
+    VALUES (#{widgetType}, #{title}, #{subtitle}, #{config}, #{position}, #{span}, #{visible}, #{createdAt}, #{updatedAt})
+  </insert>
+
+  <update id="updateSelective">
+    UPDATE widgets
+    <set>
+      <if test="fields.title != null">title = #{fields.title},</if>
+      <if test="fields.subtitle != null">subtitle = #{fields.subtitle},</if>
+      <if test="fields.span != null">span = #{fields.span},</if>
+      <if test="fields.config != null">config = #{fields.config},</if>
+      <if test="fields.visible != null">visible = #{fields.visible},</if>
+      updated_at = #{fields.updated_at}
+    </set>
+    WHERE id = #{id}
+  </update>
+
+  <delete id="deleteById">
+    DELETE FROM widgets WHERE id = #{id}
+  </delete>
+
+  <update id="updatePosition">
+    UPDATE widgets SET position = #{position}, updated_at = #{updatedAt} WHERE id = #{id}
+  </update>
+</mapper>

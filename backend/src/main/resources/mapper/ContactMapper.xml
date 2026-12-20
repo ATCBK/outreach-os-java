@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.outreach.mapper.ContactMapper">
+  <resultMap id="BaseMap" type="com.outreach.entity.Contact">
+    <id property="id" column="id"/>
+    <result property="name" column="name"/>
+    <result property="title" column="title"/>
+    <result property="email" column="email"/>
+    <result property="phone" column="phone"/>
+    <result property="company" column="company"/>
+    <result property="companyId" column="company_id"/>
+    <result property="companyWebsite" column="company_website"/>
+    <result property="linkedinUrl" column="linkedin_url"/>
+    <result property="category" column="category"/>
+    <result property="tags" column="tags"/>
+    <result property="notes" column="notes"/>
+    <result property="mergedFrom" column="merged_from"/>
+    <result property="lastContactedAt" column="last_contacted_at"/>
+    <result property="isDemo" column="is_demo"/>
+    <result property="createdAt" column="created_at"/>
+    <result property="updatedAt" column="updated_at"/>
+  </resultMap>
+
+  <sql id="filters">
+    <where>
+      <if test="!includeDemo">is_demo = 0</if>
+      <if test="category != null and category != ''">AND category = #{category}</if>
+      <if test="company != null and company != ''">AND company LIKE CONCAT('%', #{company}, '%')</if>
+      <if test="search != null and search != ''">
+        AND (name LIKE CONCAT('%', #{search}, '%') OR email LIKE CONCAT('%', #{search}, '%')
+             OR company LIKE CONCAT('%', #{search}, '%') OR title LIKE CONCAT('%', #{search}, '%'))
+      </if>
+    </where>
+  </sql>
+
+  <select id="countFiltered" resultType="long">
+    SELECT COUNT(*) FROM contacts <include refid="filters"/>
+  </select>
+
+  <select id="listFiltered" resultMap="BaseMap">
+    SELECT * FROM contacts <include refid="filters"/>
+    ORDER BY created_at DESC, id DESC
+    LIMIT #{limit} OFFSET #{offset}
+  </select>
+
+  <select id="listRecent" resultMap="BaseMap">
+    SELECT * FROM contacts
+    <where><if test="isDemo != null">is_demo = #{isDemo}</if></where>
+    ORDER BY created_at DESC, id DESC LIMIT #{limit}
+  </select>
+
+  <select id="listAll" resultMap="BaseMap">
+    SELECT * FROM contacts
+    <where><if test="isDemo != null">is_demo = #{isDemo}</if></where>
+    ORDER BY id ASC
+  </select>
+
+  <select id="listByIds" resultMap="BaseMap">
+    SELECT * FROM contacts WHERE id IN
+    <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+  </select>
+
+  <select id="selectById" resultMap="BaseMap">
+    SELECT * FROM contacts WHERE id = #{id}
+  </select>
+
+  <select id="selectByEmailLower" resultMap="BaseMap">
+    SELECT * FROM contacts WHERE LOWER(email) = #{email} LIMIT 1
+  </select>
+
+  <select id="selectByEmailLowerExclude" resultMap="BaseMap">
+    SELECT * FROM contacts WHERE LOWER(email) = #{email} AND id != #{excludeId} LIMIT 1
+  </select>
+
+  <select id="listByEmailLower" resultMap="BaseMap">
+    SELECT * FROM contacts WHERE LOWER(email) = #{email} ORDER BY id ASC
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO contacts (name, title, email, phone, company, company_id, company_website, linkedin_url,
+                          category, tags, notes, merged_from, last_contacted_at, is_demo, created_at, updated_at)
+    VALUES (#{name}, #{title}, #{email}, #{phone}, #{company}, #{companyId}, #{companyWebsite}, #{linkedinUrl},
+            #{category}, #{tags}, #{notes}, #{mergedFrom}, #{lastContactedAt}, #{isDemo}, #{createdAt}, #{updatedAt})
+  </insert>
+
+  <update id="updateSelective">
+    UPDATE contacts
+    <set>
+      <if test="fields.name != null">name = #{fields.name},</if>
+      <if test="fields.title != null">title = #{fields.title},</if>
+      <if test="fields.email != null">email = #{fields.email},</if>
+      <if test="fields.phone != null">phone = #{fields.phone},</if>
+      <if test="fields.company != null">company = #{fields.company},</if>
+      <if test="fields.company_website != null">company_website = #{fields.company_website},</if>
+      <if test="fields.linkedin_url != null">linkedin_url = #{fields.linkedin_url},</if>
+      <if test="fields.category != null">category = #{fields.category},</if>
+      <if test="fields.tags != null">tags = #{fields.tags},</if>
+      <if test="fields.notes != null">notes = #{fields.notes},</if>
+      updated_at = #{fields.updated_at}
+    </set>
+    WHERE id = #{id}
+  </update>
+
+  <update id="updateFields">
+    UPDATE contacts SET name = #{name}, title = #{title}, company = #{company}, company_id = #{companyId},
+      category = #{category}, tags = #{tags}, notes = #{notes}, merged_from = #{mergedFrom},
+      last_contacted_at = #{lastContactedAt}, phone = #{phone}, company_website = #{companyWebsite},
+      linkedin_url = #{linkedinUrl}, updated_at = #{updatedAt}
+    WHERE id = #{id}
+  </update>
+
+  <delete id="deleteById">
+    DELETE FROM contacts WHERE id = #{id}
+  </delete>
+
+  <update id="clearCompany">
+    UPDATE contacts SET company_id = NULL WHERE company_id = #{companyId}
+  </update>
+
+  <select id="duplicateEmails" resultType="java.util.LinkedHashMap">
+    SELECT LOWER(email) AS email, COUNT(*) AS cnt FROM contacts
+    GROUP BY LOWER(email) HAVING COUNT(*) &gt; 1 ORDER BY email
+  </select>
+
+  <select id="countNonDemo" resultType="long">
+    SELECT COUNT(*) FROM contacts WHERE is_demo = 0
+  </select>
+
+  <select id="countByCategory" resultType="java.util.LinkedHashMap">
+    SELECT category AS category, COUNT(*) AS count FROM contacts WHERE is_demo = 0 GROUP BY category
+  </select>
+
+  <select id="topCompanies" resultType="java.util.LinkedHashMap">
+    SELECT company AS company, COUNT(*) AS count FROM contacts
+    WHERE is_demo = 0 AND company IS NOT NULL
+    GROUP BY company ORDER BY COUNT(*) DESC LIMIT 10
+  </select>
+
+  <select id="countDistinctCompanies" resultType="long">
+    SELECT COUNT(DISTINCT company) FROM contacts
+    WHERE is_demo = 0 AND company IS NOT NULL AND company != ''
+  </select>
+
+  <select id="countAllDistinctCompanies" resultType="long">
+    SELECT COUNT(DISTINCT company) FROM contacts WHERE company IS NOT NULL AND company != ''
+  </select>
+
+  <select id="countAllRows" resultType="int">
+    SELECT COUNT(*) FROM contacts
+  </select>
+
+  <select id="listRecentForActivity" resultMap="BaseMap">
+    SELECT * FROM contacts ORDER BY created_at DESC, id DESC LIMIT #{limit}
+  </select>
+  <select id="searchIds" resultType="java.lang.Integer">
+    SELECT id FROM contacts
+    WHERE LOWER(name) LIKE CONCAT('%', #{search}, '%') OR LOWER(email) LIKE CONCAT('%', #{search}, '%')
+       OR LOWER(company) LIKE CONCAT('%', #{search}, '%') OR LOWER(title) LIKE CONCAT('%', #{search}, '%')
+  </select>
+  <select id="listAllRows" resultMap="BaseMap">
+    SELECT * FROM contacts ORDER BY id ASC
+  </select>
+</mapper>

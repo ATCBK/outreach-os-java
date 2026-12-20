@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.outreach.mapper.ResumeMapper">
+  <resultMap id="BaseMap" type="com.outreach.entity.Resume">
+    <id property="id" column="id"/>
+    <result property="filename" column="filename"/>
+    <result property="filePath" column="file_path"/>
+    <result property="fileSize" column="file_size"/>
+    <result property="parsedData" column="parsed_data"/>
+    <result property="fullName" column="full_name"/>
+    <result property="email" column="email"/>
+    <result property="phone" column="phone"/>
+    <result property="summary" column="summary"/>
+    <result property="skills" column="skills"/>
+    <result property="experience" column="experience"/>
+    <result property="education" column="education"/>
+    <result property="isDemo" column="is_demo"/>
+    <result property="createdAt" column="created_at"/>
+    <result property="updatedAt" column="updated_at"/>
+  </resultMap>
+
+  <select id="list" resultMap="BaseMap">
+    SELECT * FROM resumes
+    <if test="limit != null">LIMIT #{limit}</if>
+  </select>
+
+  <select id="listAll" resultMap="BaseMap">
+    SELECT * FROM resumes ORDER BY created_at DESC, id DESC
+  </select>
+
+  <select id="selectById" resultMap="BaseMap">
+    SELECT * FROM resumes WHERE id = #{id}
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO resumes (filename, file_path, file_size, parsed_data, full_name, email, phone, summary,
+                         skills, experience, education, is_demo, created_at, updated_at)
+    VALUES (#{filename}, #{filePath}, #{fileSize}, #{parsedData}, #{fullName}, #{email}, #{phone}, #{summary},
+            #{skills}, #{experience}, #{education}, #{isDemo}, #{createdAt}, #{updatedAt})
+  </insert>
+
+  <update id="updateById">
+    UPDATE resumes SET filename = #{filename}, file_path = #{filePath}, file_size = #{fileSize},
+      parsed_data = #{parsedData}, full_name = #{fullName}, email = #{email}, phone = #{phone},
+      summary = #{summary}, skills = #{skills}, experience = #{experience}, education = #{education},
+      updated_at = #{updatedAt}
+    WHERE id = #{id}
+  </update>
+
+  <delete id="deleteById">
+    DELETE FROM resumes WHERE id = #{id}
+  </delete>
+
+  <select id="countNonDemo" resultType="int">
+    SELECT COUNT(*) FROM resumes WHERE is_demo = 0
+  </select>
+
+  <select id="listRecent" resultMap="BaseMap">
+    SELECT * FROM resumes
+    <where><if test="isDemo != null">is_demo = #{isDemo}</if></where>
+    ORDER BY created_at DESC, id DESC LIMIT #{limit}
+  </select>
+</mapper>

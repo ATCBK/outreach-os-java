@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.outreach.mapper.AutomationRuleMapper">
+  <resultMap id="BaseMap" type="com.outreach.entity.AutomationRule">
+    <id property="id" column="id"/>
+    <result property="ruleType" column="rule_type"/>
+    <result property="scope" column="scope"/>
+    <result property="config" column="config"/>
+    <result property="enabled" column="enabled"/>
+    <result property="createdAt" column="created_at"/>
+    <result property="updatedAt" column="updated_at"/>
+  </resultMap>
+
+  <select id="listAll" resultMap="BaseMap">
+    SELECT * FROM automation_rules ORDER BY rule_type ASC, scope ASC
+  </select>
+
+  <select id="selectById" resultMap="BaseMap">
+    SELECT * FROM automation_rules WHERE id = #{id}
+  </select>
+
+  <select id="selectByTypeAndScope" resultMap="BaseMap">
+    SELECT * FROM automation_rules WHERE rule_type = #{ruleType} AND scope = #{scope} LIMIT 1
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO automation_rules (rule_type, scope, config, enabled, created_at, updated_at)
+    VALUES (#{ruleType}, #{scope}, #{config}, #{enabled}, #{createdAt}, #{updatedAt})
+  </insert>
+
+  <update id="updateById">
+    UPDATE automation_rules SET config = #{config}, enabled = #{enabled}, updated_at = #{updatedAt}
+    WHERE id = #{id}
+  </update>
+
+  <delete id="deleteById">
+    DELETE FROM automation_rules WHERE id = #{id}
+  </delete>
+
+  <select id="listGlobalRuleTypes" resultType="java.lang.String">
+    SELECT rule_type FROM automation_rules WHERE scope = 'global'
+  </select>
+
+  <select id="countByTypeAndScope" resultType="int">
+    SELECT COUNT(*) FROM automation_rules WHERE rule_type = #{ruleType} AND scope = #{scope}
+  </select>
+
+  <select id="maxUpdatedAt" resultType="java.time.LocalDateTime">
+    SELECT MAX(updated_at) FROM automation_rules
+  </select>
+
+  <select id="countRows" resultType="java.lang.Integer">
+    SELECT COUNT(*) FROM automation_rules
+  </select>
+</mapper>

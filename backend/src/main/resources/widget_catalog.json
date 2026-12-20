@@ -1,0 +1,288 @@
+{
+  "catalog": [
+    {
+      "type": "pulse",
+      "name": "求职脉搏",
+      "description": "一屏掌握简历、联系人、邮件与回复率等关键指标。",
+      "category": "core",
+      "icon": "LineChart",
+      "default_title": "求职脉搏",
+      "default_span": 12,
+      "default_config": {
+        "show_reply_rate": "yes"
+      },
+      "config_fields": [
+        {
+          "key": "show_reply_rate",
+          "label": "显示回复率",
+          "type": "select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "显示"
+            },
+            {
+              "value": "no",
+              "label": "隐藏"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quick_actions",
+      "name": "快捷操作",
+      "description": "常用入口：写邮件、添加联系人、上传简历。",
+      "category": "core",
+      "icon": "Flashlight",
+      "default_title": "快捷操作",
+      "default_span": 4,
+      "default_config": {},
+      "config_fields": []
+    },
+    {
+      "type": "followups",
+      "name": "待跟进",
+      "description": "超过 5 天仍未跟进的已发送邮件。",
+      "category": "pipeline",
+      "icon": "Time",
+      "default_title": "待跟进",
+      "default_span": 6,
+      "default_config": {},
+      "config_fields": []
+    },
+    {
+      "type": "recent_emails",
+      "name": "最近邮件",
+      "description": "最近创建或发送的邮件记录。",
+      "category": "pipeline",
+      "icon": "Mail",
+      "default_title": "最近邮件",
+      "default_span": 6,
+      "default_config": {
+        "limit": 5
+      },
+      "config_fields": [
+        {
+          "key": "limit",
+          "label": "显示数量",
+          "type": "number",
+          "placeholder": "5",
+          "min": 1,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "type": "strategy_mix",
+      "name": "策略分布",
+      "description": "A–F 六种邮件策略的使用分布。",
+      "category": "pipeline",
+      "icon": "PieChart",
+      "default_title": "策略分布",
+      "default_span": 6,
+      "default_config": {},
+      "config_fields": []
+    },
+    {
+      "type": "weekly_activity",
+      "name": "本周节奏",
+      "description": "近 7 天创建与发送邮件的柱状图。",
+      "category": "pipeline",
+      "icon": "BarChart",
+      "default_title": "本周节奏",
+      "default_span": 8,
+      "default_config": {},
+      "config_fields": []
+    },
+    {
+      "type": "recent_contacts",
+      "name": "最近联系人",
+      "description": "最近添加的联系人。",
+      "category": "core",
+      "icon": "ContactsBook",
+      "default_title": "最近联系人",
+      "default_span": 4,
+      "default_config": {
+        "limit": 4
+      },
+      "config_fields": [
+        {
+          "key": "limit",
+          "label": "显示数量",
+          "type": "number",
+          "placeholder": "4",
+          "min": 1,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "type": "resume_vault",
+      "name": "简历库",
+      "description": "简历库中的版本概览。",
+      "category": "pipeline",
+      "icon": "FileText",
+      "default_title": "简历库",
+      "default_span": 4,
+      "default_config": {
+        "limit": 4
+      },
+      "config_fields": [
+        {
+          "key": "limit",
+          "label": "显示数量",
+          "type": "number",
+          "placeholder": "4",
+          "min": 1,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "name": "便签",
+      "description": "随手记录求职思路与待办。",
+      "category": "diy",
+      "icon": "StickyNote",
+      "default_title": "便签",
+      "default_span": 4,
+      "default_config": {
+        "content": ""
+      },
+      "config_fields": [
+        {
+          "key": "content",
+          "label": "内容",
+          "type": "textarea",
+          "placeholder": "写点什么…"
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "链接卡片",
+      "description": "固定一个常用链接，例如作品集或招聘页。",
+      "category": "diy",
+      "icon": "Link",
+      "default_title": "链接卡片",
+      "default_span": 4,
+      "default_config": {
+        "url": "",
+        "label": ""
+      },
+      "config_fields": [
+        {
+          "key": "url",
+          "label": "链接地址",
+          "type": "url",
+          "placeholder": "https://"
+        },
+        {
+          "key": "label",
+          "label": "显示文字",
+          "type": "text",
+          "placeholder": "链接名称"
+        }
+      ]
+    },
+    {
+      "type": "goal",
+      "name": "周目标",
+      "description": "设定并跟踪本周投递目标。",
+      "category": "diy",
+      "icon": "Flag",
+      "default_title": "周目标",
+      "default_span": 4,
+      "default_config": {
+        "label": "本周投递目标",
+        "target": 10,
+        "current": 0
+      },
+      "config_fields": [
+        {
+          "key": "label",
+          "label": "目标名称",
+          "type": "text",
+          "placeholder": "本周投递目标"
+        },
+        {
+          "key": "target",
+          "label": "目标数量",
+          "type": "number",
+          "min": 1
+        },
+        {
+          "key": "current",
+          "label": "当前进度",
+          "type": "number",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "type": "countdown",
+      "name": "倒计时",
+      "description": "为重要节点设置倒计时。",
+      "category": "diy",
+      "icon": "Timer",
+      "default_title": "倒计时",
+      "default_span": 4,
+      "default_config": {
+        "label": "春招开始",
+        "date": ""
+      },
+      "config_fields": [
+        {
+          "key": "label",
+          "label": "事件名称",
+          "type": "text",
+          "placeholder": "春招开始"
+        },
+        {
+          "key": "date",
+          "label": "目标日期",
+          "type": "date"
+        }
+      ]
+    }
+  ],
+  "defaults": [
+    {
+      "type": "pulse",
+      "span": 12
+    },
+    {
+      "type": "strategy_mix",
+      "span": 6
+    },
+    {
+      "type": "weekly_activity",
+      "span": 8
+    },
+    {
+      "type": "quick_actions",
+      "span": 4
+    },
+    {
+      "type": "followups",
+      "span": 8
+    },
+    {
+      "type": "recent_emails",
+      "span": 8
+    },
+    {
+      "type": "recent_contacts",
+      "span": 4
+    },
+    {
+      "type": "resume_vault",
+      "span": 4
+    },
+    {
+      "type": "note",
+      "span": 8
+    }
+  ]
+}

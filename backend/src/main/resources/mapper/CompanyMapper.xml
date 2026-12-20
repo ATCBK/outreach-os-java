@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.outreach.mapper.CompanyMapper">
+  <resultMap id="BaseMap" type="com.outreach.entity.Company">
+    <id property="id" column="id"/>
+    <result property="name" column="name"/>
+    <result property="website" column="website"/>
+    <result property="email" column="email"/>
+    <result property="city" column="city"/>
+    <result property="description" column="description"/>
+    <result property="fundingStage" column="funding_stage"/>
+    <result property="companySize" column="company_size"/>
+    <result property="priority" column="priority"/>
+    <result property="notes" column="notes"/>
+    <result property="source" column="source"/>
+    <result property="analysis" column="analysis"/>
+    <result property="category" column="category"/>
+    <result property="isDemo" column="is_demo"/>
+    <result property="createdAt" column="created_at"/>
+    <result property="updatedAt" column="updated_at"/>
+  </resultMap>
+
+  <sql id="filters">
+    <where>
+      <if test="!includeDemo">is_demo = 0</if>
+      <if test="category == 'uncategorized'">AND (category IS NULL OR category = '')</if>
+      <if test="category != null and category != '' and category != 'uncategorized'">AND category = #{category}</if>
+      <if test="search != null and search != ''">
+        AND (name LIKE CONCAT('%', #{search}, '%') OR website LIKE CONCAT('%', #{search}, '%')
+             OR email LIKE CONCAT('%', #{search}, '%') OR city LIKE CONCAT('%', #{search}, '%')
+             OR description LIKE CONCAT('%', #{search}, '%'))
+      </if>
+      <if test="city != null and city != ''">AND city = #{city}</if>
+      <if test="priority != null">AND priority = #{priority}</if>
+      <if test="hasEmail == true">AND email IS NOT NULL AND email != ''</if>
+      <if test="hasEmail == false">AND (email IS NULL OR email = '')</if>
+    </where>
+  </sql>
+
+  <select id="countFiltered" resultType="long">
+    SELECT COUNT(*) FROM companies <include refid="filters"/>
+  </select>
+
+  <select id="listFiltered" resultMap="BaseMap">
+    SELECT * FROM companies <include refid="filters"/>
+    ORDER BY (priority IS NULL) ASC, priority ASC, id ASC
+    LIMIT #{limit} OFFSET #{offset}
+  </select>
+
+  <select id="selectById" resultMap="BaseMap">
+    SELECT * FROM companies WHERE id = #{id}
+  </select>
+
+  <select id="selectByNameLower" resultMap="BaseMap">
+    SELECT * FROM companies WHERE LOWER(name) = #{name} LIMIT 1
+  </select>
+
+  <select id="selectByIds" resultMap="BaseMap">
+    SELECT * FROM companies WHERE id IN
+    <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+  </select>
+
+  <select id="selectWithoutAnalysis" resultMap="BaseMap">
+    SELECT * FROM companies WHERE analysis IS NULL LIMIT #{limit}
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO companies (name, website, email, city, description, funding_stage, company_size, priority,
+                           notes, source, analysis, category, is_demo, created_at, updated_at)
+    VALUES (#{name}, #{website}, #{email}, #{city}, #{description}, #{fundingStage}, #{companySize}, #{priority},
+            #{notes}, #{source}, #{analysis}, #{category}, #{isDemo}, #{createdAt}, #{updatedAt})
+  </insert>
+
+  <update id="updateSelective">
+    UPDATE companies
+    <set>
+      <if test="fields.name != null">name = #{fields.name},</if>
+      <if test="fields.website != null">website = #{fields.website},</if>
+      <if test="fields.email != null">email = #{fields.email},</if>
+      <if test="fields.city != null">city = #{fields.city},</if>
+      <if test="fields.description != null">description = #{fields.description},</if>
+      <if test="fields.funding_stage != null">funding_stage = #{fields.funding_stage},</if>
+      <if test="fields.company_size != null">company_size = #{fields.company_size},</if>
+      <if test="fields.priority != null">priority = #{fields.priority},</if>
+      <if test="fields.notes != null">notes = #{fields.notes},</if>
+      <if test="fields.source != null">source = #{fields.source},</if>
+      <if test="fields.analysis != null">analysis = #{fields.analysis},</if>
+      <if test="fields.category != null">category = #{fields.category},</if>
+      updated_at = #{fields.updated_at}
+    </set>
+    WHERE id = #{id}
+  </update>
+
+  <update id="updateAnalysis">
+    UPDATE companies SET analysis = #{analysis}
+    <if test="category != null">, category = #{category}</if>
+    WHERE id = #{id}
+  </update>
+
+  <delete id="deleteById">
+    DELETE FROM companies WHERE id = #{id}
+  </delete>
+
+  <select id="countAll" resultType="int">SELECT COUNT(*) FROM companies</select>
+  <select id="countNonDemo" resultType="int">SELECT COUNT(*) FROM companies WHERE is_demo = 0</select>
+  <select id="countWithEmail" resultType="long">
+    SELECT COUNT(*) FROM companies WHERE is_demo = 0 AND email IS NOT NULL AND email != ''
+  </select>
+  <select id="countUncategorized" resultType="long">
+    SELECT COUNT(*) FROM companies WHERE is_demo = 0 AND (category IS NULL OR category = '')
+  </select>
+  <select id="countByCategory" resultType="java.util.LinkedHashMap">
+    SELECT category AS category, COUNT(*) AS count FROM companies
+    WHERE is_demo = 0 AND category IS NOT NULL AND category != ''
+    GROUP BY category ORDER BY COUNT(*) DESC, category ASC
+  </select>
+  <select id="countByCity" resultType="java.util.LinkedHashMap">
+    SELECT city AS city, COUNT(*) AS count FROM companies
+    WHERE is_demo = 0 AND city IS NOT NULL AND city != ''
+    GROUP BY city ORDER BY COUNT(*) DESC, city ASC
+  </select>
+  <select id="countByPriority" resultType="java.util.LinkedHashMap">
+    SELECT priority AS priority, COUNT(*) AS count FROM companies
+    WHERE is_demo = 0 AND priority IS NOT NULL
+    GROUP BY priority ORDER BY priority ASC
+  </select>
+  <select id="listAll" resultMap="BaseMap">
+    SELECT * FROM companies ORDER BY id ASC
+  </select>
+  <update id="updateAnalysisSelective">
+    UPDATE companies SET analysis = #{analysis}, updated_at = NOW()
+    <if test="category != null">, category = #{category}</if>
+    WHERE id = #{id}
+  </update>
+</mapper>
