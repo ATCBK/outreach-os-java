@@ -92,7 +92,7 @@
   </update>
 
   <update id="updateAnalysis">
-    UPDATE companies SET analysis = #{analysis}
+    UPDATE companies SET analysis = #{analysis}, updated_at = NOW()
     <if test="category != null">, category = #{category}</if>
     WHERE id = #{id}
   </update>
@@ -102,28 +102,47 @@
   </delete>
 
   <select id="countAll" resultType="int">SELECT COUNT(*) FROM companies</select>
-  <select id="countNonDemo" resultType="int">SELECT COUNT(*) FROM companies WHERE is_demo = 0</select>
+  <select id="countNonDemo" resultType="int">SELECT COUNT(*) FROM companies</select>
   <select id="countWithEmail" resultType="long">
-    SELECT COUNT(*) FROM companies WHERE is_demo = 0 AND email IS NOT NULL AND email != ''
+    SELECT COUNT(*) FROM companies WHERE email IS NOT NULL AND email != ''
   </select>
   <select id="countUncategorized" resultType="long">
-    SELECT COUNT(*) FROM companies WHERE is_demo = 0 AND (category IS NULL OR category = '')
+    SELECT COUNT(*) FROM companies WHERE (category IS NULL OR category = '')
   </select>
   <select id="countByCategory" resultType="java.util.LinkedHashMap">
     SELECT category AS category, COUNT(*) AS count FROM companies
-    WHERE is_demo = 0 AND category IS NOT NULL AND category != ''
+    WHERE category IS NOT NULL AND category != ''
     GROUP BY category ORDER BY COUNT(*) DESC, category ASC
   </select>
   <select id="countByCity" resultType="java.util.LinkedHashMap">
     SELECT city AS city, COUNT(*) AS count FROM companies
-    WHERE is_demo = 0 AND city IS NOT NULL AND city != ''
+    WHERE city IS NOT NULL AND city != ''
     GROUP BY city ORDER BY COUNT(*) DESC, city ASC
   </select>
   <select id="countByPriority" resultType="java.util.LinkedHashMap">
     SELECT priority AS priority, COUNT(*) AS count FROM companies
-    WHERE is_demo = 0 AND priority IS NOT NULL
+    WHERE priority IS NOT NULL
     GROUP BY priority ORDER BY priority ASC
   </select>
+  <update id="updateByMap">
+    UPDATE companies
+    <set>
+      <if test="fields.containsKey('name')">name = #{fields.name,jdbcType=VARCHAR},</if>
+      <if test="fields.containsKey('website')">website = #{fields.website,jdbcType=VARCHAR},</if>
+      <if test="fields.containsKey('email')">email = #{fields.email,jdbcType=VARCHAR},</if>
+      <if test="fields.containsKey('city')">city = #{fields.city,jdbcType=VARCHAR},</if>
+      <if test="fields.containsKey('description')">description = #{fields.description,jdbcType=LONGVARCHAR},</if>
+      <if test="fields.containsKey('funding_stage')">funding_stage = #{fields.funding_stage,jdbcType=VARCHAR},</if>
+      <if test="fields.containsKey('company_size')">company_size = #{fields.company_size,jdbcType=VARCHAR},</if>
+      <if test="fields.containsKey('priority')">priority = #{fields.priority,jdbcType=INTEGER},</if>
+      <if test="fields.containsKey('notes')">notes = #{fields.notes,jdbcType=LONGVARCHAR},</if>
+      <if test="fields.containsKey('source')">source = #{fields.source,jdbcType=VARCHAR},</if>
+      <if test="fields.containsKey('analysis')">analysis = #{fields.analysis,jdbcType=LONGVARCHAR},</if>
+      <if test="fields.containsKey('category')">category = #{fields.category,jdbcType=VARCHAR},</if>
+      updated_at = #{updatedAt}
+    </set>
+    WHERE id = #{id}
+  </update>
   <select id="listAll" resultMap="BaseMap">
     SELECT * FROM companies ORDER BY id ASC
   </select>

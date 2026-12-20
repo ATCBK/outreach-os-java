@@ -171,33 +171,33 @@
   </select>
 
   <select id="countNonDemo" resultType="long">
-    SELECT COUNT(*) FROM email_records WHERE is_demo = 0
+    SELECT COUNT(*) FROM email_records
   </select>
   <select id="countAllRows" resultType="long">SELECT COUNT(*) FROM email_records</select>
 
   <select id="countByStatus" resultType="java.util.LinkedHashMap">
-    SELECT status AS status, COUNT(*) AS count FROM email_records WHERE is_demo = 0 GROUP BY status
+    SELECT status AS status, COUNT(*) AS count FROM email_records GROUP BY status
   </select>
 
   <select id="countAiEnhanced" resultType="long">
-    SELECT COUNT(*) FROM email_records WHERE is_demo = 0 AND ai_enhanced = 1
+    SELECT COUNT(*) FROM email_records WHERE ai_enhanced = 1
   </select>
   <select id="countPositiveFeedback" resultType="long">
-    SELECT COUNT(*) FROM email_records WHERE is_demo = 0 AND feedback_score >= 4 AND sent_at IS NOT NULL
+    SELECT COUNT(*) FROM email_records WHERE feedback_score >= 4 AND sent_at IS NOT NULL
   </select>
   <select id="countSentEver" resultType="long">
-    SELECT COUNT(*) FROM email_records WHERE is_demo = 0 AND sent_at IS NOT NULL
+    SELECT COUNT(*) FROM email_records WHERE sent_at IS NOT NULL
   </select>
   <select id="countRepliedEver" resultType="long">
     SELECT COUNT(*) FROM email_records
-    WHERE is_demo = 0 AND status IN ('replied','interview','rejected') AND sent_at IS NOT NULL
+    WHERE status IN ('replied','interview','rejected') AND sent_at IS NOT NULL
   </select>
   <select id="countDraft" resultType="long">
-    SELECT COUNT(*) FROM email_records WHERE is_demo = 0 AND status = 'draft'
+    SELECT COUNT(*) FROM email_records WHERE status = 'draft'
   </select>
   <select id="countInStatusesAndSent" resultType="long">
     SELECT COUNT(*) FROM email_records
-    WHERE is_demo = 0 AND status IN
+    WHERE status IN
     <foreach collection="statuses" item="s" open="(" separator="," close=")">#{s}</foreach>
     <if test="sentNotNull">AND sent_at IS NOT NULL</if>
   </select>
@@ -301,4 +301,23 @@
   <select id="listByCampaignAndStatus" resultMap="BaseMap">
     SELECT * FROM email_records WHERE campaign_id = #{campaignId} AND status = #{status} ORDER BY id ASC
   </select>
+  <update id="clearTemplateRefs">
+    UPDATE email_records SET template_id = NULL WHERE template_id = #{templateId}
+  </update>
+  <select id="countByTemplateStatuses" resultType="java.util.LinkedHashMap">
+    SELECT template_id AS template_id, status AS status, COUNT(*) AS count FROM email_records
+    WHERE template_id IN <foreach collection="templateIds" item="t" open="(" separator="," close=")">#{t}</foreach>
+      AND status IN ('sent','replied','interview')
+    GROUP BY template_id, status
+  </select>
+  <update id="updateStatusByCampaign">
+    UPDATE email_records SET status = #{toStatus}, send_error = NULL
+    WHERE campaign_id = #{campaignId} AND status = #{fromStatus}
+  </update>
+  <select id="listByContact" resultMap="BaseMap">
+    SELECT * FROM email_records WHERE contact_id = #{contactId} ORDER BY id ASC
+  </select>
+  <delete id="deleteByCampaign">
+    DELETE FROM email_records WHERE campaign_id = #{campaignId}
+  </delete>
 </mapper>

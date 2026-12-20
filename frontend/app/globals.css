@@ -1,0 +1,724 @@
+@import "tailwindcss";
+
+/* The public semantic utility surface of the design system. Forcing these
+ * keeps every documented token class available to feature pages, including
+ * the BoardUI chart and tone ramps used by data-heavy widgets. */
+@source inline("bg-canvas bg-surface bg-surface-2 bg-surface-raised bg-surface-hover bg-surface-subtle border-line border-line-strong text-ink text-ink-2 text-ink-3 text-ink-4 bg-accent text-accent bg-accent-soft text-accent-contrast bg-success-soft text-success bg-warning-soft text-warning bg-danger-soft text-danger bg-info-soft text-info bg-line-strong bg-line ring-accent bg-scrim");
+@source inline("bg-chart-1 bg-chart-2 bg-chart-3 bg-chart-4 bg-chart-5 bg-chart-6 bg-chart-7 bg-chart-8 bg-chart-teal bg-chart-lime bg-chart-pink bg-chart-sky bg-chart-purple bg-chart-blue bg-chart-orange bg-chart-yellow bg-chart-neutral bg-chart-track text-chart-1 text-chart-2 text-chart-3 text-chart-4 text-chart-5 text-chart-6 text-chart-7 text-chart-8 text-chart-teal text-chart-lime text-chart-pink text-chart-sky text-chart-purple text-chart-blue text-chart-orange text-chart-yellow text-chart-neutral");
+@source inline("bg-badge-neutral-bg text-badge-neutral-fg bg-badge-accent-bg text-badge-accent-fg bg-badge-success-bg text-badge-success-fg bg-badge-warning-bg text-badge-warning-fg bg-badge-danger-bg text-badge-danger-fg bg-badge-info-bg text-badge-info-fg bg-badge-teal-bg text-badge-teal-fg bg-badge-lime-bg text-badge-lime-fg bg-badge-pink-bg text-badge-pink-fg bg-badge-sky-bg text-badge-sky-fg bg-badge-purple-bg text-badge-purple-fg");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+ * BoardUI primitives
+ * Cool neutral canvas, blue accent and the vivid categorical chart ramp.
+ * ------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui,
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f7f7f7;
+  --color-neutral-200: #ebebeb;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-925: #121212;
+  --color-neutral-950: #0a0a0a;
+
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bedbff;
+  --color-blue-300: #8ec5ff;
+  --color-blue-400: #3392ff;
+  --color-blue-500: #2b7fff;
+  --color-blue-600: #155dfc;
+  --color-blue-700: #1447e6;
+  --color-blue-800: #193cb8;
+  --color-blue-900: #1c398e;
+  --color-blue-950: #162456;
+
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #cbfbf1;
+  --color-teal-200: #96f7e4;
+  --color-teal-300: #46ecd5;
+  --color-teal-400: #00d5be;
+  --color-teal-500: #00bba7;
+  --color-teal-600: #009689;
+  --color-teal-700: #00786f;
+  --color-teal-800: #005f5a;
+  --color-teal-900: #0b4f4a;
+  --color-teal-950: #022f2e;
+
+  --color-lime-50: #f7fee7;
+  --color-lime-100: #ecfccb;
+  --color-lime-200: #d8f999;
+  --color-lime-300: #bbf451;
+  --color-lime-400: #9ae600;
+  --color-lime-500: #7ccf00;
+  --color-lime-600: #5ea500;
+  --color-lime-700: #497d00;
+  --color-lime-800: #3c6300;
+  --color-lime-900: #35530e;
+  --color-lime-950: #192e03;
+
+  --color-pink-50: #fdf2f8;
+  --color-pink-100: #fce7f3;
+  --color-pink-200: #fccee8;
+  --color-pink-300: #fda5d5;
+  --color-pink-400: #fb64b6;
+  --color-pink-500: #f6339a;
+  --color-pink-600: #e60076;
+  --color-pink-700: #c6005c;
+  --color-pink-800: #a3004c;
+  --color-pink-900: #861043;
+  --color-pink-950: #510424;
+
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #74d4ff;
+  --color-sky-400: #00bcff;
+  --color-sky-500: #00a6f4;
+  --color-sky-600: #0084d1;
+  --color-sky-700: #0369a1;
+  --color-sky-800: #075985;
+  --color-sky-900: #0c4a6e;
+  --color-sky-950: #082f49;
+
+  --color-purple-50: #faf5ff;
+  --color-purple-100: #f3e8ff;
+  --color-purple-200: #e9d5ff;
+  --color-purple-300: #dab2ff;
+  --color-purple-400: #c07cff;
+  --color-purple-500: #ad46ff;
+  --color-purple-600: #9810fa;
+  --color-purple-700: #8200db;
+  --color-purple-800: #6e11b0;
+  --color-purple-900: #59168b;
+  --color-purple-950: #3c0366;
+
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd4;
+  --color-orange-200: #ffd6a7;
+  --color-orange-300: #ffb86a;
+  --color-orange-400: #ff8904;
+  --color-orange-500: #ff6900;
+  --color-orange-600: #f54a00;
+  --color-orange-700: #ca3500;
+  --color-orange-800: #9f2d00;
+  --color-orange-900: #7e2a0c;
+  --color-orange-950: #441306;
+
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d0fae5;
+  --color-emerald-200: #a4f4cf;
+  --color-emerald-300: #5ee9b5;
+  --color-emerald-400: #00d492;
+  --color-emerald-500: #00bc7d;
+  --color-emerald-600: #009966;
+  --color-emerald-700: #007a55;
+  --color-emerald-800: #006045;
+  --color-emerald-900: #004f3b;
+  --color-emerald-950: #002c22;
+
+  --color-yellow-50: #fefce8;
+  --color-yellow-100: #fef9c3;
+  --color-yellow-200: #fff085;
+  --color-yellow-300: #fde047;
+  --color-yellow-400: #fac800;
+  --color-yellow-500: #edb200;
+  --color-yellow-600: #ca8a04;
+  --color-yellow-700: #a65f00;
+  --color-yellow-800: #854d0e;
+  --color-yellow-900: #713f12;
+  --color-yellow-950: #432004;
+
+  --color-red-50: #fef2f2;
+  --color-red-100: #ffe2e2;
+  --color-red-200: #ffc9c9;
+  --color-red-300: #ffa2a2;
+  --color-red-400: #ff6467;
+  --color-red-500: #fb2c36;
+  --color-red-600: #e7000b;
+  --color-red-700: #c10007;
+  --color-red-800: #9f0712;
+  --color-red-900: #82181a;
+  --color-red-950: #460809;
+
+  --color-accent-50: var(--color-blue-50);
+  --color-accent-100: var(--color-blue-100);
+  --color-accent-200: var(--color-blue-200);
+  --color-accent-300: var(--color-blue-300);
+  --color-accent-400: var(--color-blue-400);
+  --color-accent-500: var(--color-blue-500);
+  --color-accent-600: var(--color-blue-600);
+  --color-accent-700: var(--color-blue-700);
+  --color-accent-800: var(--color-blue-800);
+  --color-accent-900: var(--color-blue-900);
+  --color-accent-950: var(--color-blue-950);
+
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.06), 0 1px 3px 0 rgb(0 0 0 / 0.10);
+  --shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.06), 0 4px 6px -1px rgb(0 0 0 / 0.10);
+  --shadow-lg: 0 4px 6px -2px rgb(0 0 0 / 0.05), 0 10px 15px -3px rgb(0 0 0 / 0.10);
+  --shadow-card: 0 1px 1px 0 rgb(0 0 0 / 0.05);
+  --shadow-float: 0 10px 10px -5px rgb(0 0 0 / 0.04),
+    0 20px 25px -5px rgb(0 0 0 / 0.10);
+  --shadow-dropdown: 0 1px 1px 0 rgb(0 0 0 / 0.04),
+    0 4px 4px 0 rgb(0 0 0 / 0.02);
+  --shadow-sidebar: 0 1px 0 0 rgb(0 0 0 / 0.02),
+    0 1px 12px 0 rgb(0 0 0 / 0.06), 0 0 1px 0 rgb(0 0 0 / 0.32);
+  --shadow-nav-selected: 0 0 0 1px var(--color-accent-500),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.251);
+}
+
+/* ---------------------------------------------------------------------------
+ * Semantic tokens — light.
+ * ------------------------------------------------------------------------- */
+:root {
+  /* Surface hierarchy from the BoardUI dashboard audit: white page canvas,
+     #f7f7f7 cards/sidebar, white raised controls/dialogs/table rows. */
+  --bg: #ffffff;
+  --surface: #f7f7f7;
+  --surface-2: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-hover: #f2f2f2;
+  --surface-subtle: #fafafa;
+  --border: #ebebeb;
+  --border-strong: #d4d4d4;
+  --text: #121212;
+  --text-2: #525252;
+  --text-3: #6b6b6b;
+  --text-4: #7a7a7a;
+
+  --accent: #2b7fff;
+  --accent-hover: #155dfc;
+  --accent-soft: #eff6ff;
+  --accent-contrast: #ffffff;
+  --success: #5ea500;
+  --success-soft: #ecfccb;
+  --warning: #ca8a04;
+  --warning-soft: #fef9c3;
+  --danger: #c10007;
+  --danger-soft: #ffe2e2;
+  --info: #2b7fff;
+  --info-soft: #dbeafe;
+  --ring: rgba(43, 127, 255, 0.35);
+  --scrim: rgba(12, 12, 12, 0.45);
+
+  --chart-teal: #00d5be;
+  --chart-lime: #9ae600;
+  --chart-pink: #fb64b6;
+  --chart-sky: #00bcff;
+  --chart-purple: #c07cff;
+  --chart-blue: #458eff;
+  --chart-orange: #ff8904;
+  --chart-yellow: #fac800;
+  --chart-1: var(--chart-teal);
+  --chart-2: var(--chart-lime);
+  --chart-3: var(--chart-pink);
+  --chart-4: var(--chart-sky);
+  --chart-5: var(--chart-purple);
+  --chart-6: var(--chart-blue);
+  --chart-7: var(--chart-orange);
+  --chart-8: var(--chart-yellow);
+  --chart-neutral: #d4d4d4;
+  --chart-track: #ebebeb;
+  --chart-cursor: #d4d4d4;
+
+  --badge-neutral-bg: #ebebeb;
+  --badge-neutral-fg: #404040;
+  --badge-accent-bg: #dbeafe;
+  --badge-accent-fg: #1447e6;
+  --badge-success-bg: #d8f999;
+  --badge-success-fg: #497d00;
+  --badge-warning-bg: #fff085;
+  --badge-warning-fg: #a65f00;
+  --badge-danger-bg: #ffc9c9;
+  --badge-danger-fg: #c10007;
+  --badge-info-bg: #bedbff;
+  --badge-info-fg: #1447e6;
+  --badge-teal-bg: #96f7e4;
+  --badge-teal-fg: #00786f;
+  --badge-lime-bg: #d8f999;
+  --badge-lime-fg: #3c6300;
+  --badge-pink-bg: #fccee8;
+  --badge-pink-fg: #c6005c;
+  --badge-sky-bg: #bae6fd;
+  --badge-sky-fg: #0369a1;
+  --badge-purple-bg: #e9d5ff;
+  --badge-purple-fg: #8200db;
+
+  --gradient-button-primary-default: linear-gradient(
+    180deg,
+    #2b7fff 0%,
+    #155dfc 100%
+  );
+  --gradient-button-primary-hover: linear-gradient(
+    180deg,
+    #3392ff 0%,
+    #2b7fff 100%
+  );
+  --gradient-button-primary-active: linear-gradient(
+    180deg,
+    #155dfc 0%,
+    #1447e6 100%
+  );
+  --gradient-button-primary-disabled: linear-gradient(
+    180deg,
+    #ebebeb 0%,
+    #d4d4d4 100%
+  );
+  --gradient-button-danger-default: linear-gradient(
+    180deg,
+    #fb2c36 0%,
+    #e7000b 100%
+  );
+  --gradient-button-danger-hover: linear-gradient(
+    180deg,
+    #ff6467 0%,
+    #fb2c36 100%
+  );
+  --gradient-button-danger-active: linear-gradient(
+    180deg,
+    #e7000b 0%,
+    #c10007 100%
+  );
+  --gradient-button-danger-disabled: linear-gradient(
+    180deg,
+    #ebebeb 0%,
+    #d4d4d4 100%
+  );
+}
+
+/* ---------------------------------------------------------------------------
+ * Semantic tokens — dark.
+ * ------------------------------------------------------------------------- */
+.dark {
+  --bg: #121212;
+  --surface: #262626;
+  --surface-2: #303030;
+  --surface-raised: #303030;
+  --surface-hover: #3a3a3a;
+  --surface-subtle: #303030;
+  --border: #404040;
+  --border-strong: #525252;
+  --text: #fafafa;
+  --text-2: #a3a3a3;
+  --text-3: #939393;
+  --text-4: #808080;
+
+  --accent: #51a2ff;
+  --accent-hover: #2b7fff;
+  --accent-soft: #17233a;
+  --accent-contrast: #ffffff;
+  --success: #9ae600;
+  --success-soft: #26350a;
+  --warning: #fac800;
+  --warning-soft: #332b09;
+  --danger: #ff6467;
+  --danger-soft: #3b1517;
+  --info: #51a2ff;
+  --info-soft: #17233a;
+  --ring: rgba(81, 162, 255, 0.4);
+  --scrim: rgba(0, 0, 0, 0.6);
+
+  --chart-neutral: #404040;
+  --chart-track: #404040;
+  --chart-cursor: #525252;
+
+  --badge-neutral-bg: #404040;
+  --badge-neutral-fg: #d4d4d4;
+  --badge-accent-bg: #17233a;
+  --badge-accent-fg: #8ec5ff;
+  --badge-success-bg: #26350a;
+  --badge-success-fg: #9ae600;
+  --badge-warning-bg: #332b09;
+  --badge-warning-fg: #fac800;
+  --badge-danger-bg: #3b1517;
+  --badge-danger-fg: #ff6467;
+  --badge-info-bg: #17233a;
+  --badge-info-fg: #51a2ff;
+  --badge-teal-bg: #042f2e;
+  --badge-teal-fg: #5eead4;
+  --badge-lime-bg: #1a2e05;
+  --badge-lime-fg: #bef264;
+  --badge-pink-bg: #510424;
+  --badge-pink-fg: #f9a8d4;
+  --badge-sky-bg: #082f49;
+  --badge-sky-fg: #7dd3fc;
+  --badge-purple-bg: #2e1065;
+  --badge-purple-fg: #d8b4fe;
+
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.18);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.12), 0 1px 3px 0 rgb(0 0 0 / 0.16);
+  --shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.12), 0 4px 6px -1px rgb(0 0 0 / 0.18);
+  --shadow-lg: 0 4px 6px -2px rgb(0 0 0 / 0.10), 0 10px 15px -3px rgb(0 0 0 / 0.18);
+  --shadow-card: 0 1px 1px 0 rgb(0 0 0 / 0.14);
+  --shadow-float: 0 10px 10px -5px rgb(0 0 0 / 0.08),
+    0 20px 25px -5px rgb(0 0 0 / 0.20);
+  --shadow-dropdown: 0 1px 1px 0 rgb(0 0 0 / 0.14),
+    0 4px 4px 0 rgb(0 0 0 / 0.10);
+  --shadow-sidebar: 0 1px 0 0 rgb(0 0 0 / 0.10),
+    0 1px 12px 0 rgb(0 0 0 / 0.16), 0 0 1px 0 rgb(0 0 0 / 0.42);
+  --shadow-nav-selected: 0 0 0 1px var(--color-accent-500),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.2);
+
+  --gradient-button-primary-default: linear-gradient(
+    180deg,
+    #3392ff 0%,
+    #2b7fff 100%
+  );
+  --gradient-button-primary-hover: linear-gradient(
+    180deg,
+    #51a2ff 0%,
+    #3392ff 100%
+  );
+  --gradient-button-primary-active: linear-gradient(
+    180deg,
+    #2b7fff 0%,
+    #155dfc 100%
+  );
+  --gradient-button-primary-disabled: linear-gradient(
+    180deg,
+    #404040 0%,
+    #262626 100%
+  );
+  --gradient-button-danger-default: linear-gradient(
+    180deg,
+    #ff6467 0%,
+    #e7000b 100%
+  );
+  --gradient-button-danger-hover: linear-gradient(
+    180deg,
+    #ffa2a2 0%,
+    #fb2c36 100%
+  );
+  --gradient-button-danger-active: linear-gradient(
+    180deg,
+    #e7000b 0%,
+    #9f0712 100%
+  );
+  --gradient-button-danger-disabled: linear-gradient(
+    180deg,
+    #404040 0%,
+    #262626 100%
+  );
+}
+
+/* Re-export semantic tokens as Tailwind utilities. `inline` makes the utility
+ * read the current computed value, so light/dark flips need no rebuild. */
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-ink-4: var(--text-4);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-ring: var(--ring);
+  --color-scrim: var(--scrim);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-chart-teal: var(--chart-teal);
+  --color-chart-lime: var(--chart-lime);
+  --color-chart-pink: var(--chart-pink);
+  --color-chart-sky: var(--chart-sky);
+  --color-chart-purple: var(--chart-purple);
+  --color-chart-blue: var(--chart-blue);
+  --color-chart-orange: var(--chart-orange);
+  --color-chart-yellow: var(--chart-yellow);
+  --color-chart-neutral: var(--chart-neutral);
+  --color-chart-track: var(--chart-track);
+  --color-chart-cursor: var(--chart-cursor);
+
+  --color-badge-neutral-bg: var(--badge-neutral-bg);
+  --color-badge-neutral-fg: var(--badge-neutral-fg);
+  --color-badge-accent-bg: var(--badge-accent-bg);
+  --color-badge-accent-fg: var(--badge-accent-fg);
+  --color-badge-success-bg: var(--badge-success-bg);
+  --color-badge-success-fg: var(--badge-success-fg);
+  --color-badge-warning-bg: var(--badge-warning-bg);
+  --color-badge-warning-fg: var(--badge-warning-fg);
+  --color-badge-danger-bg: var(--badge-danger-bg);
+  --color-badge-danger-fg: var(--badge-danger-fg);
+  --color-badge-info-bg: var(--badge-info-bg);
+  --color-badge-info-fg: var(--badge-info-fg);
+  --color-badge-teal-bg: var(--badge-teal-bg);
+  --color-badge-teal-fg: var(--badge-teal-fg);
+  --color-badge-lime-bg: var(--badge-lime-bg);
+  --color-badge-lime-fg: var(--badge-lime-fg);
+  --color-badge-pink-bg: var(--badge-pink-bg);
+  --color-badge-pink-fg: var(--badge-pink-fg);
+  --color-badge-sky-bg: var(--badge-sky-bg);
+  --color-badge-sky-fg: var(--badge-sky-fg);
+  --color-badge-purple-bg: var(--badge-purple-bg);
+  --color-badge-purple-fg: var(--badge-purple-fg);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    font-feature-settings: "kern";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-color: var(--border-strong);
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-3);
+  }
+
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * BoardUI button gradients. Kept as utilities because CSS cannot animate
+ * background-image; a hover pseudo layer fades between the two gradients.
+ * ------------------------------------------------------------------------- */
+@utility bg-button-primary {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--accent);
+  background-image: var(--gradient-button-primary-default);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: var(--gradient-button-primary-hover);
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  &:hover:not(:disabled):not([aria-disabled="true"])::before {
+    opacity: 1;
+  }
+
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    background-image: var(--gradient-button-primary-active);
+  }
+
+  &:active:not(:disabled):not([aria-disabled="true"])::before {
+    opacity: 0;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    background-color: var(--color-neutral-200);
+    background-image: var(--gradient-button-primary-disabled);
+  }
+
+  &:disabled::before,
+  &[aria-disabled="true"]::before {
+    display: none;
+  }
+}
+
+@utility bg-button-danger {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--danger);
+  background-image: var(--gradient-button-danger-default);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: var(--gradient-button-danger-hover);
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  &:hover:not(:disabled):not([aria-disabled="true"])::before {
+    opacity: 1;
+  }
+
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    background-image: var(--gradient-button-danger-active);
+  }
+
+  &:active:not(:disabled):not([aria-disabled="true"])::before {
+    opacity: 0;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    background-color: var(--color-neutral-700);
+    background-image: var(--gradient-button-danger-disabled);
+  }
+
+  &:disabled::before,
+  &[aria-disabled="true"]::before {
+    display: none;
+  }
+}
+
+/* Recharts applies tooltip surfaces inline. Keep chart readouts on the same
+ * raised white/dark surface as menus and dialogs. */
+.recharts-default-tooltip {
+  background-color: var(--surface-raised) !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * Motion — 150–200ms, ease. All decorative motion respects reduced motion.
+ * ------------------------------------------------------------------------- */
+@keyframes outreach-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes outreach-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes outreach-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes outreach-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes outreach-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: outreach-fade-in 160ms ease-out both;
+}
+
+.animate-dialog-in {
+  animation: outreach-dialog-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-drawer-in {
+  animation: outreach-drawer-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-toast-in {
+  animation: outreach-toast-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-pop-in {
+  animation: outreach-pop-in 150ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

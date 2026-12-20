@@ -36,4 +36,7 @@ public interface ContactMapper {
     List<Contact> listRecentForActivity(@Param("limit") int limit);
     List<Integer> searchIds(@Param("search") String search);
     List<Contact> listAllRows();
+    int updateCompanyId(@Param("id") int id, @Param("companyId") int companyId);
+    int updateLastContacted(@Param("id") int id, @Param("lastContactedAt") java.time.LocalDateTime lastContactedAt);
+    int moveEmailRecords(@Param("fromId") int fromId, @Param("toId") int toId);
 }

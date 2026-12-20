@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="发邮件">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#0871f9"/>
+      <stop offset="1" stop-color="#075aea"/>
+    </linearGradient>
+    <clipPath id="c">
+      <rect width="128" height="128" rx="28"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="128" height="128" fill="url(#g)"/>
+    <path d="M10 9 H118 A5 5 0 0 1 123 14 V52 L64 78 L5 52 V14 A5 5 0 0 1 10 9 Z" fill="#ffffff"/>
+  </g>
+</svg>

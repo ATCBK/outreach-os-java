@@ -79,5 +79,10 @@ public interface EmailRecordMapper {
                                 @Param("statuses") List<String> statuses,
                                 @Param("repliedStatuses") List<String> repliedStatuses);
     long countStuckSending(@Param("status") String status);
+    int clearTemplateRefs(@Param("templateId") int templateId);
     List<EmailRecord> listStuckSending();
+    List<Map<String, Object>> countByTemplateStatuses(@Param("templateIds") List<Integer> templateIds);
+    List<EmailRecord> listByContact(@Param("contactId") int contactId);
+    int deleteByCampaign(@Param("campaignId") int campaignId);
+    int updateStatusByCampaign(@Param("campaignId") int campaignId, @Param("fromStatus") String fromStatus, @Param("toStatus") String toStatus);
 }

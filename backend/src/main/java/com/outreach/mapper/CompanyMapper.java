@@ -27,6 +27,7 @@ public interface CompanyMapper {
     int countAll();
     List<Company> listAll();
     int updateAnalysisSelective(@Param("id") int id, @Param("analysis") String analysis, @Param("category") String category);
+    int updateByMap(@Param("id") int id, @Param("fields") Map<String, Object> fields, @Param("updatedAt") java.time.LocalDateTime updatedAt);
     int countNonDemo();
     long countWithEmail();
     long countUncategorized();

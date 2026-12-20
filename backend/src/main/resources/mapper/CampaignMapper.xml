@@ -79,4 +79,10 @@
   </update>
 
   <select id="countCampaign" resultType="long">SELECT COUNT(*) FROM campaigns</select>
+  <update id="updatePrepared">
+    UPDATE campaigns SET status = #{status}, started_at = NULL, finished_at = NULL, last_error = NULL WHERE id = #{id}
+  </update>
+  <select id="listByCreatedDesc" resultMap="BaseMap">
+    SELECT * FROM campaigns ORDER BY created_at DESC, id DESC
+  </select>
 </mapper>

@@ -123,22 +123,22 @@
   </select>
 
   <select id="countNonDemo" resultType="long">
-    SELECT COUNT(*) FROM contacts WHERE is_demo = 0
+    SELECT COUNT(*) FROM contacts
   </select>
 
   <select id="countByCategory" resultType="java.util.LinkedHashMap">
-    SELECT category AS category, COUNT(*) AS count FROM contacts WHERE is_demo = 0 GROUP BY category
+    SELECT category AS category, COUNT(*) AS count FROM contacts GROUP BY category
   </select>
 
   <select id="topCompanies" resultType="java.util.LinkedHashMap">
     SELECT company AS company, COUNT(*) AS count FROM contacts
-    WHERE is_demo = 0 AND company IS NOT NULL
+    WHERE company IS NOT NULL
     GROUP BY company ORDER BY COUNT(*) DESC LIMIT 10
   </select>
 
   <select id="countDistinctCompanies" resultType="long">
     SELECT COUNT(DISTINCT company) FROM contacts
-    WHERE is_demo = 0 AND company IS NOT NULL AND company != ''
+    WHERE company IS NOT NULL AND company != ''
   </select>
 
   <select id="countAllDistinctCompanies" resultType="long">
@@ -160,4 +160,13 @@
   <select id="listAllRows" resultMap="BaseMap">
     SELECT * FROM contacts ORDER BY id ASC
   </select>
+  <update id="updateCompanyId">
+    UPDATE contacts SET company_id = #{companyId}, updated_at = NOW() WHERE id = #{id}
+  </update>
+  <update id="updateLastContacted">
+    UPDATE contacts SET last_contacted_at = #{lastContactedAt} WHERE id = #{id}
+  </update>
+  <update id="moveEmailRecords">
+    UPDATE email_records SET contact_id = #{toId} WHERE contact_id = #{fromId}
+  </update>
 </mapper>

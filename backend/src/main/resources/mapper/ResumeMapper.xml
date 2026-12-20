@@ -52,7 +52,7 @@
   </delete>
 
   <select id="countNonDemo" resultType="int">
-    SELECT COUNT(*) FROM resumes WHERE is_demo = 0
+    SELECT COUNT(*) FROM resumes
   </select>
 
   <select id="listRecent" resultMap="BaseMap">

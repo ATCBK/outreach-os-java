@@ -10,6 +10,7 @@ import java.util.Map;
 @Mapper
 public interface CampaignMapper {
     List<Campaign> listAll();
+    List<Campaign> listByCreatedDesc();
     Campaign selectById(@Param("id") int id);
     List<Campaign> listByStatus(@Param("status") String status);
     List<Integer> listAllIds();
@@ -18,4 +19,5 @@ public interface CampaignMapper {
     int deleteById(@Param("id") int id);
     int clearResume(@Param("resumeId") int resumeId);
     long countCampaign();
+    int updatePrepared(@Param("id") int id, @Param("status") String status);
 }

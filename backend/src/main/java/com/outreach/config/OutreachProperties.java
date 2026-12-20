@@ -18,6 +18,7 @@ public class OutreachProperties {
     private boolean enableWorker = true;
     private String candidateEmail = "";
     private String candidatePhone = "";
+    private String maxUploadSizeEnv = "";
     private Smtp smtp = new Smtp();
     private Ai ai = new Ai();
 
