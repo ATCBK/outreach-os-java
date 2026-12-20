@@ -30,7 +30,7 @@ NAME = "241411040124_滕昌保_启程OutreachOS_轨道B"
 OUT = BASE / NAME
 ZIP = BASE / (NAME + ".zip")
 
-EXCLUDE_DIRS = {"node_modules", ".next", "target", ".git", ".idea", ".vscode", "__pycache__", "data", ".pytest_cache", "mysql_data"}
+EXCLUDE_DIRS = {"node_modules", ".next", "target", ".git", ".idea", ".vscode", "__pycache__", "data", ".pytest_cache", "mysql_data", "%LocalAppData%"}
 EXCLUDE_FILES = {".env", ".env.local", ".secret_key", "tsconfig.tsbuildinfo", ".DS_Store", "Thumbs.db", "next-env.d.ts.bak"}
 EXCLUDE_SUFFIX = (".log", ".pyc", ".tmp")
 
@@ -131,11 +131,12 @@ def main():
     docs_dst = src / "docs"
     docs_dst.mkdir(parents=True)
     for item in (REPO / "docs").iterdir():
-        if item.name in ("_preview",):
+        if item.name in ("_preview",) or item.name in EXCLUDE_DIRS:
             continue
         if item.is_dir():
             if item.name == "verification":
-                copytree(item, docs_dst / item.name, extra_ignore=lambda d, n: {x for x in n if x.endswith(".log") and "logs" not in str(d)})
+                # logs are delivered under 04_演示与截图/运行记录/运行日志 (copied explicitly below)
+                copytree(item, docs_dst / item.name, extra_ignore=lambda d, n: {x for x in n if (x == "logs" and str(d).endswith("verification")) or (x.endswith(".log") and "logs" not in str(d))})
             else:
                 copytree(item, docs_dst / item.name)
         else:
@@ -181,7 +182,11 @@ def main():
     logs.mkdir(parents=True)
     for name in ("junit-results.json", "environment.json", "sql-import-check.json", "real-dataset.json"):
         shutil.copy2(REPO / "docs" / "verification" / name, logs / name)
-    copytree(REPO / "docs" / "verification" / "logs", logs / "运行日志")
+    # run logs: copy explicitly (the generic EXCLUDE_SUFFIX strips *.log, so copytree alone yields an empty folder)
+    logs_dst = logs / "运行日志"
+    logs_dst.mkdir(parents=True, exist_ok=True)
+    for lf in sorted((REPO / "docs" / "verification" / "logs").glob("*.log")):
+        shutil.copy2(lf, logs_dst / lf.name)
     # e2e & screenshot run summary (written by lead)
     for extra in ("e2e-acceptance.md", "screenshot-manifest.md"):
         p = REPO / "docs" / "verification" / extra

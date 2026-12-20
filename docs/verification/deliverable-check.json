@@ -1,0 +1,261 @@
+{
+  "results": [
+    {
+      "check": "deliverable folder exists",
+      "ok": true,
+      "detail": "D:\\Project_building\\JavaClass\\241411040124_滕昌保_启程OutreachOS_轨道B"
+    },
+    {
+      "check": "zip exists",
+      "ok": true,
+      "detail": "D:\\Project_building\\JavaClass\\241411040124_滕昌保_启程OutreachOS_轨道B.zip"
+    },
+    {
+      "check": "exists README.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists 01_项目源码/outreach-os-java/backend/pom.xml",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists 01_项目源码/outreach-os-java/frontend/package.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists 01_项目源码/outreach-os-java/README.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists 01_项目源码/outreach-os-java/PLAN.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists 02_数据库SQL/01_schema.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists 02_数据库SQL/02_init_data.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists 02_数据库SQL/README.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists 03_项目报告/报告_启程OutreachOS_智能求职外联系统_结课项目.docx",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists 04_演示与截图/界面截图/演示数据版",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists 04_演示与截图/界面截图/真实业务版",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "exists 04_演示与截图/运行记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no forbidden dirs in folder",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "zip single root named 学号_姓名_系统_轨道",
+      "ok": true,
+      "detail": "{'241411040124_滕昌保_启程OutreachOS_轨道B'}"
+    },
+    {
+      "check": "zip has no forbidden dirs",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "zip has no .env/.secret_key/data files",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "zip contains backend/pom.xml + frontend/package.json + SQL + docx",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "zip has no node_modules/target/.next",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "zip size reasonable (< 80 MB)",
+      "ok": true,
+      "detail": "39.37 MB, 396 files"
+    },
+    {
+      "check": "no secret values in zip text files",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "demo screenshots == 32",
+      "ok": true,
+      "detail": "32"
+    },
+    {
+      "check": "real screenshots == 33",
+      "ok": true,
+      "detail": "33"
+    },
+    {
+      "check": "all screenshots valid PNG >= 300px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "run logs == 4 non-empty",
+      "ok": true,
+      "detail": "[('backend-demo-run.log', 4431), ('backend-real-run.log', 4265), ('backend-sqlimport-run.log', 4245), ('frontend-dev.log', 13738)]"
+    },
+    {
+      "check": "report: >= 150 paragraphs",
+      "ok": true,
+      "detail": "582"
+    },
+    {
+      "check": "report: >= 12 tables",
+      "ok": true,
+      "detail": "25"
+    },
+    {
+      "check": "report: >= 25 inline images",
+      "ok": true,
+      "detail": "75"
+    },
+    {
+      "check": "report part: 基本信息与开发模式申报",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "report part: 系统概述与创意亮点",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "report part: 技术架构与目录结构",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "report part: 核心代码与设计说明",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "report part: 环境配置与运行指南",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "report part: 功能截图",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "report: declares 轨道 B (AI 辅助)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report: Git URL present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report: TOC field present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report: figure captions >= inline images",
+      "ok": true,
+      "detail": "figs=75 images=75"
+    },
+    {
+      "check": "report: table captions present",
+      "ok": true,
+      "detail": "25"
+    },
+    {
+      "check": "report mentions 68",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report mentions 19/19",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report mentions 14/14",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report mentions 228",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report mentions AES-GCM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report mentions MyBatis",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report mentions PDFBox",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report: no '80 个接口' claim for Java count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report: no TODO/TBD markers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "report: size < 60 MB",
+      "ok": true,
+      "detail": "8.8 MB"
+    },
+    {
+      "check": "original repo untouched (only pre-existing entries)",
+      "ok": true,
+      "detail": "['?? %LocalAppData%/', '?? frontend/%LocalAppData%/', 'M frontend/app/companies/page.tsx']"
+    }
+  ],
+  "passed": 51,
+  "total": 51
+}

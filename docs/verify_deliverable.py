@@ -112,6 +112,9 @@ def main():
         except Exception as e:
             bad_png.append((p.name, str(e)))
     check("all screenshots valid PNG >= 300px", not bad_png, bad_png[:5])
+    run_logs = sorted((OUT / "04_演示与截图" / "运行记录" / "运行日志").glob("*.log"))
+    check("run logs == 4 non-empty", len(run_logs) == 4 and all(p.stat().st_size > 1000 for p in run_logs),
+          [(p.name, p.stat().st_size) for p in run_logs])
 
     # ---------- C. report ----------
     import docx

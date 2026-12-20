@@ -4,6 +4,9 @@ reference report (docs/_preview/ref.docx): A4, 宋体 12pt body, 黑体 headings
 Times New Roman for Latin, thin three-line tables, centered 图N/表N captions."""
 from __future__ import annotations
 
+import re
+
+from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -62,7 +65,11 @@ def _indent(p, first_line=None, first_chars=None, left=None, right=None):
         ppr.append(ind)
     if first_line is not None:
         ind.set(qn("w:firstLine"), str(first_line))
-    if first_chars is not None:
+        # Normal style carries firstLineChars=200; Word lets the *Chars value win over
+        # firstLine, so an explicit first_line=0 must clear it or table cells get a
+        # 2-character first-line indent and clip narrow columns.
+        ind.set(qn("w:firstLineChars"), str(0 if first_chars is None else first_chars))
+    elif first_chars is not None:
         ind.set(qn("w:firstLineChars"), str(first_chars))
     if left is not None:
         ind.set(qn("w:left"), str(left))
@@ -211,7 +218,10 @@ class Report:
         elif align == "left":
             para.alignment = WD_ALIGN_PARAGRAPH.LEFT
         else:
-            para.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            # Code-heavy paragraphs are stretched badly by justification (long
+            # ASCII identifiers / URLs); left-align those, justify pure Chinese.
+            has_long_latin = bool(re.search(r"[A-Za-z0-9_./:\-]{16,}", text))
+            para.alignment = WD_ALIGN_PARAGRAPH.LEFT if has_long_latin else WD_ALIGN_PARAGRAPH.JUSTIFY
         self._rich(para, text, east=BODY_FONT, size=size, bold=bold, color=color)
         return para
 
@@ -219,19 +229,34 @@ class Report:
         para = self.doc.add_paragraph()
         _spacing(para, line=360, before=0, after=0)
         _indent(para, first_line=0, left=480)
-        para.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        para.alignment = WD_ALIGN_PARAGRAPH.LEFT if re.search(r"[A-Za-z0-9_./:\-]{16,}", text) else WD_ALIGN_PARAGRAPH.JUSTIFY
         r = para.add_run("• ")
         set_run_font(r, size=size)
         self._rich(para, text, east=BODY_FONT, size=size)
         return para
 
     def _rich(self, para, text, east=BODY_FONT, size=12, bold=False, color=None):
-        parts = text.split("**")
-        for i, part in enumerate(parts):
-            if not part:
-                continue
-            r = para.add_run(part)
-            set_run_font(r, east=east, size=size, bold=bold or (i % 2 == 1), color=color)
+        """Inline markup: **bold** and `code` (Consolas, slightly smaller)."""
+        self._rich_tokens(para, text, east=east, size=size, bold=bold, color=color)
+
+    def _rich_tokens(self, para, text, east=BODY_FONT, size=12, bold=False, color=None):
+        token_re = re.compile(r"(\*\*.*?\*\*|`[^`]*`)")
+        pos = 0
+        for m in token_re.finditer(text):
+            if m.start() > pos:
+                r = para.add_run(text[pos:m.start()])
+                set_run_font(r, east=east, size=size, bold=bold, color=color)
+            tok = m.group(0)
+            if tok.startswith("**"):
+                r = para.add_run(tok[2:-2])
+                set_run_font(r, east=east, size=size, bold=True, color=color)
+            else:
+                r = para.add_run(tok[1:-1])
+                set_run_font(r, east="宋体", size=max(size - 1.5, 7.5), bold=bold, color="1f2937", latin="Consolas")
+            pos = m.end()
+        if pos < len(text):
+            r = para.add_run(text[pos:])
+            set_run_font(r, east=east, size=size, bold=bold, color=color)
 
     def code(self, text, size=8.5):
         """Monospace code block, no first-line indent, light grey shading."""

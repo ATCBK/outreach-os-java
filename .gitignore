@@ -27,3 +27,7 @@ docs/_report_draft.docx
 .vscode/
 .DS_Store
 Thumbs.db
+
+# preview renders (not for delivery)
+docs/_preview/
+frontend/%LocalAppData%/
