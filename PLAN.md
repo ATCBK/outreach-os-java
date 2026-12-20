@@ -71,7 +71,7 @@
 3. 状态值统一小写（原列表接口大写为契约不一致，Java 版修正）。
 4. `GET /api/templates` 默认仅返回 `initial` 模板；`template_type=all` 列出全部。
 5. 演示数据模式（`/api/dev/seed-demo`、`/api/dev/demo-data`）与 dry-run 活动均保留。
-6. Git 远程公开仓库尚未推送，报告封面先写仓库地址占位并在交付说明中标注。
+6. Git 远程公开仓库 `https://github.com/ATCBK/outreach-os-java` 已创建并推送（master 分支，公开）；报告封面与提交说明使用该地址。
 7. JUnit 覆盖以规则/契约/状态机为主；真实 SMTP 外发、真实 AI 长时调用、worker 长时窗口未纳入自动化测试（已用 API 冒烟与真实运行单独验证，见运行记录）。
 
 ## 6. 验证结果（可复算）

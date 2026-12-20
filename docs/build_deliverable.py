@@ -61,7 +61,7 @@ README_TEMPLATE = """# 提交包说明 — 启程 Outreach OS（智能求职外�
 - 姓名：滕昌保　学号：241411040124　班级/专业：人工智能 2028 届
 - 作品名称：启程 Outreach OS（智能求职外联系统）
 - 开发模式申报：**轨道 B（AI 辅助开发）**
-- Git 仓库地址：`https://github.com/ATCBK/outreach-os-java`（本地分阶段提交；公开仓库以实际推送后的地址为准）
+- Git 仓库地址：`https://github.com/ATCBK/outreach-os-java`（公开仓库，master 分支，分阶段提交）
 - 技术栈：后端 Spring Boot 3.2.5 + Spring MVC + MyBatis + MySQL；前端 Next.js 16 + React 19 + TypeScript + Tailwind CSS v4
 
 ## 包内目录

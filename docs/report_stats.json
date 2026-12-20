@@ -2065,8 +2065,8 @@
     "build_report.py": 146,
     "report_data.py": 274,
     "gen_sql.py": 190,
-    "build_deliverable.py": 215,
-    "verify_deliverable.py": 173
+    "build_deliverable.py": 220,
+    "verify_deliverable.py": 176
   },
   "e2e": {
     "steps_passed": 19,
@@ -2084,7 +2084,7 @@
   },
   "report_json": {
     "docx": "报告_启程OutreachOS_智能求职外联系统_结课项目.docx",
-    "docx_bytes": 9212113,
+    "docx_bytes": 9212201,
     "docx_mb": 8.79,
     "paragraphs": 582,
     "non_empty_paragraphs": 466,

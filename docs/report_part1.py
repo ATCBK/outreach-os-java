@@ -33,7 +33,7 @@ def build(r, d):
             ["专业 / 年级", "人工智能 · 2028 届 · 信阳学院"],
             ["作品名称", "启程 Outreach OS（智能求职外联系统）"],
             ["申报轨道", "**轨道 B（AI 辅助开发）**"],
-            ["Git 仓库地址", "https://github.com/ATCBK/outreach-os-java（本地分阶段提交；公开仓库地址以实际推送为准）"],
+            ["Git 仓库地址", "https://github.com/ATCBK/outreach-os-java（公开仓库，master 分支，分阶段提交）"],
             ["技术栈", "后端 Spring Boot 3.2.5 + Spring MVC + MyBatis + MySQL；前端 Next.js 16.3.3 + React 19 + TypeScript + Tailwind CSS v4"],
             ["文档版本 / 日期", "V1.0 · 2026 年 12 月"],
         ],
@@ -44,7 +44,7 @@ def build(r, d):
         "**开发模式申报说明：**本项目申报**轨道 B（AI 辅助开发）**。前端页面与交互沿用本人既有产品「启程 Outreach OS」"
         "（基于 Next.js 的既有界面）的设计与交互；后端由 AI 辅助，使用 Java 按 Spring Boot + Spring MVC + MyBatis + MySQL 技术栈重写，"
         "并补齐了规则引擎、A/B 显著性检验、自动跟进、活动发送 worker 等工程能力。前端并非 AI 生成的通用模板页面：项目逐条对照课程「去 AI 味」规范核对"
-        "（见 6.5 节），所有统计数字来自后端真实接口。Git 仓库按开发阶段分 6 次提交，覆盖骨架、迁移、测试、文档、清理等阶段。"
+        "（见 6.5 节），所有统计数字来自后端真实接口。Git 仓库（公开：https://github.com/ATCBK/outreach-os-java ）按开发阶段分阶段提交：骨架、全量迁移、测试与真实数据、文档与验证、清理、报告与交付，各阶段均有独立提交记录。"
     )
 
     r.h2("1.2　项目背景")

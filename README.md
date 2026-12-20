@@ -8,7 +8,7 @@
 
 - 课程：《智能系统开发》期末大作业 · **轨道 B（AI 辅助开发）**
 - 作者：滕昌保 · 241411040124 · 信阳学院 人工智能专业 2028 届
-- Git 仓库：`https://github.com/ATCBK/outreach-os-java`（本地分阶段提交；公开仓库地址以交付时实际推送为准）
+- Git 仓库：`https://github.com/ATCBK/outreach-os-java`（公开仓库，master 分支，分阶段提交）
 
 ## 功能一览
 
