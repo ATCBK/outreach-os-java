@@ -3,6 +3,7 @@ rem 启程 Outreach OS - 后端启动脚本 (Windows)
 rem 依赖: JDK 17+ (本项目用 JDK 24 编译/运行), Maven 3.9+, MySQL 8.0+
 rem 用法: 先按 docs/README.md 初始化数据库, 再双击或在命令行运行本脚本
 setlocal
+chcp 65001 >nul
 cd /d "%~dp0\..\backend"
 
 if "%DB_URL%"=="" set DB_URL=jdbc:mysql://127.0.0.1:3306/outreach_os?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
