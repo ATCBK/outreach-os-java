@@ -133,7 +133,7 @@
     {
       "check": "report: >= 150 paragraphs",
       "ok": true,
-      "detail": "582"
+      "detail": "583"
     },
     {
       "check": "report: >= 12 tables",

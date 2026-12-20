@@ -2062,7 +2062,7 @@
     }
   },
   "scripts": {
-    "build_report.py": 146,
+    "build_report.py": 147,
     "report_data.py": 274,
     "gen_sql.py": 190,
     "build_deliverable.py": 220,
@@ -2084,10 +2084,10 @@
   },
   "report_json": {
     "docx": "报告_启程OutreachOS_智能求职外联系统_结课项目.docx",
-    "docx_bytes": 9212201,
+    "docx_bytes": 9212209,
     "docx_mb": 8.79,
-    "paragraphs": 582,
-    "non_empty_paragraphs": 466,
+    "paragraphs": 583,
+    "non_empty_paragraphs": 467,
     "tables": 25,
     "inline_images": 75,
     "image_parts": 72,
