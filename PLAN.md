@@ -47,9 +47,9 @@
 | T4 | JUnit 测试 + 接口契约冒烟 | 完成（7 类 / 68 测试全绿） |
 | T5 | 前端复制与联调、e2e 验收 | 完成（19/19 PASS，控制台/网络零报错） |
 | T6 | 两套自动截图（演示数据版 32 张 / 真实业务版 33 张） | 完成 |
-| T7 | Word 项目报告（六部分，python-docx 生成，回读校验） | 完成（构建中 → 交付时更新） |
-| T8 | 交付打包（源码 / SQL / 文档 / 截图 / 运行记录 / zip） | 进行中 |
-| T9 | 独立核验与最终报告 | 待办 |
+| T7 | Word 项目报告（六部分，python-docx 生成，回读校验） | 完成（101 页 / 25 表 / 75 图 / 8.79 MB；Word 渲染核对） |
+| T8 | 交付打包（源码 / SQL / 文档 / 截图 / 运行记录 / zip） | 完成（396 文件 / 39.37 MB） |
+| T9 | 独立核验与最终报告 | 完成（verify_deliverable.py 51/51 PASS） |
 
 ## 4. 进度记录
 
@@ -60,6 +60,8 @@
 - 2026-12-20 T6-演示版：在 `outreach_os_demo` 上执行 e2e（含 `seed-demo` 与测试夹具清理），截图 32 张至 `docs/shots/demo-version/`。
 - 2026-12-20 T6-真实版：`outreach_os_real` 重置后由 `docs/real-data/populate_real.py` 经公开 API 写入真实简历 PDF（PDFBox 解析出邮箱/电话/技能）、4 位真实联系人、4 封模板+AI 润色邮件、4 家公司 AI 评估、1 个 dry-run 活动；真实 SMTP 登录与 AI 调用（minimax-m3）实测可用；`shoot-real.mjs` 14/14 步 PASS，截图 33 张至 `docs/shots/real-version/`。期间将张敏记录 `sent_at` 回填为 2026-11-12 以展示「待跟进」状态（跟进规则默认 30 天）。
 - 2026-12-20 T4：子 Agent 完成 7 个集成测试类（Security/Bootstrap、Templates/Emails、Contacts/Companies、Campaigns、Rules/FollowUp、Export/Demo、Widgets/Dashboard/Profile），`mvn test` 68 测试 0 失败；测试库 `outreach_os_junit` 与主库隔离。提交 `980f12e`。
+- 2026-12-20 T7：`docs/build_report.py`（+ `report_part1..5.py`、`report_style.py`、`report_figures.py`、`report_data.py`）从实测数据生成 Word 报告：封面、目录域、摘要、12 章、两套截图章（13.1 真实业务版 33 张 / 13.2 演示数据版 32 张，移动端长图裁首屏）、附录 A–E、参考文献；`docx_to_pdf.ps1` 经 Word COM 更新域并导出 PDF 逐页抽检。首版发现并修复：正文/表格中的字面反引号（`_rich` 改为行内代码 run）、表格窄列被首行缩进截断（Normal 样式的 `firstLineChars=200` 覆盖了 `firstLine=0`，`_indent` 显式清零）、含长标识符的段落改左对齐。最终 101 页 / 25 表 / 75 图 / 8.79 MB，0 个反引号。
+- 2026-12-20 T8/T9：`docs/build_deliverable.py` 生成交付目录 `241411040124_滕昌保_启程OutreachOS_轨道B\` 与同名 zip（396 文件，39.37 MB，不含 node_modules/.next/target/.git/.idea/.env/密钥）；`docs/verify_deliverable.py` **51/51 PASS**（结构、zip 根名、无禁用目录、zip 文本无密钥值、截图 32/33 有效 PNG、运行日志 4 份、报告六部分/图表题注/关键数字、原仓库未改动），结果写入 `docs/verification/deliverable-check.json`。
 - 2026-12-20 T7-前置：`docs/gen_sql.py` 从已初始化库回读生成 `docs/sql/01_schema.sql`、`02_init_data.sql`；在 `outreach_os_sqltest` 干净导入并启动后端验证通过（行哈希与种子库一致，api_token 占位符首启自动替换为 43 位随机值）；结果写入 `docs/verification/sql-import-check.json`、`environment.json`、`real-dataset.json`。
 
 ## 5. 已知差异与如实说明（写入报告第 11 章）
@@ -85,4 +87,4 @@
 | 真实 SMTP | `POST /api/settings/email/test` | `{"ok":true,"message":"SMTP 登录成功"}` |
 | 真实 AI | 生成/润色/公司评估（minimax-m3） | `ai_enhanced=true`、`ai_used=true`；无 Key 时规则降级 |
 | 原项目未改动 | `git status`（`ai-job-outreach`） | 仅原有未提交改动与原有未跟踪目录 |
-| 交付包 | 见 T8 / T9 | 见交付说明 |
+| 交付包 | `build_deliverable.py` + `verify_deliverable.py` | 396 文件 / 39.37 MB；51/51 项检查 PASS |
