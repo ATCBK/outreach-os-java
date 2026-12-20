@@ -1,0 +1,74 @@
+{
+  "command": "mvn test (backend/, profile: src/test/resources/application-test.yml, database outreach_os_junit)",
+  "run_at": "2026-12-20 16:33:01",
+  "total_tests": 68,
+  "total_failures": 0,
+  "total_errors": 0,
+  "total_skipped": 0,
+  "total_time_s": 150.2,
+  "suites": [
+    {
+      "class": "com.outreach.CampaignsTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 29.312
+    },
+    {
+      "class": "com.outreach.ContactsCompaniesTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 23.376
+    },
+    {
+      "class": "com.outreach.ExportAndDemoTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 15.801
+    },
+    {
+      "class": "com.outreach.RulesAndFollowUpTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 24.072
+    },
+    {
+      "class": "com.outreach.SecurityAndBootstrapTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 19.412
+    },
+    {
+      "class": "com.outreach.TemplatesAndEmailsTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 22.975
+    },
+    {
+      "class": "com.outreach.WidgetsDashboardProfileTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 15.242
+    }
+  ],
+  "not_covered_by_junit": [
+    "real SMTP send (covered by POST /api/settings/email/test + real-version run)",
+    "real AI provider calls (covered by real-version run with minimax-m3; rule fallback covered in unit tests)",
+    "background worker long-running windows/scheduled start (logic tested via service-level tests; timing not waited in JUnit)",
+    "PDFBox parsing of the real resume PDF (verified via real-version run: email/phone/skills parsed)",
+    "XLSX import via POI (CSV/JSON paths tested; XLSX not covered by JUnit)"
+  ]
+}
